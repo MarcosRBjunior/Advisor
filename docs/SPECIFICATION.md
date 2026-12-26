@@ -750,7 +750,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 # 21. DECISÕES NECESSÁRIAS
 
-**Decididas em 25/12/2026:** D-02 e D-09. As demais têm um padrão recomendado que pode ser adotado e trocado depois.
+**Decididas em 25/12/2026:** D-02, D-09 e D-12. As demais têm um padrão recomendado que pode ser adotado e trocado depois.
 
 ### D-01 Consultar a cada tecla ou após uma pausa?
 
@@ -820,8 +820,8 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 ### D-12 Branch principal: `main` ou `master`?
 
-- **Importa porque** o repositório está em `master`, enquanto `main` é o padrão atual do GitHub, e o CI depende do nome.
-- **Recomendação:** renomear para `main` antes de criar o repositório remoto.
+- **Importa porque** o repositório começou em `master`, enquanto `main` é o padrão atual do GitHub, e o CI depende do nome.
+- **Decisão:** `main`.
 
 # 22. Roadmap de implementação
 
