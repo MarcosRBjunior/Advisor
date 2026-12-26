@@ -15,7 +15,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:e2e": "NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=e2e RAPIDAPI_KEY=private-value-check OPENWEATHER_API_KEY=private-value-check sh -c 'next build && node scripts/check-client-bundle.mjs'"
   },
   "dependencies": {
     "@react-google-maps/api": "^2.20.8",

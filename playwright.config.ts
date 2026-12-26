@@ -19,6 +19,7 @@ export default defineConfig({
     command: `npm run start -- --port ${port}`,
     port,
     reuseExistingServer: false,
-    env: { PLACES_PROVIDER: "fixture" },
+    // An empty key selects sample weather, even with a local .env file.
+    env: { PLACES_PROVIDER: "fixture", OPENWEATHER_API_KEY: "" },
   },
 });
