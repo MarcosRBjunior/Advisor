@@ -24,7 +24,7 @@ export default defineConfig([
   },
   {
     files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/**/hooks/**"],
+    ignores: ["src/**/hooks/**", "src/**/*.test.tsx"],
     rules: {
       "no-restricted-syntax": [
         "error",

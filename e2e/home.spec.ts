@@ -29,3 +29,24 @@ test("has no detectable accessibility violations", async ({ page }) => {
 
   expect(violations).toEqual([]);
 });
+
+test.describe("with a known location", () => {
+  test.use({
+    geolocation: { latitude: -22.36, longitude: -47.38 },
+    permissions: ["geolocation"],
+  });
+
+  test("searches around the visitor, once", async ({ page }) => {
+    const searches: URL[] = [];
+    page.on("request", (request) => {
+      const url = new URL(request.url());
+      if (url.pathname === "/api/places") searches.push(url);
+    });
+
+    await page.reload();
+    await expect(page.getByRole("listitem").first()).toBeVisible();
+
+    expect(searches).toHaveLength(1);
+    expect(Number(searches[0]?.searchParams.get("south"))).toBeCloseTo(-22.41);
+  });
+});
