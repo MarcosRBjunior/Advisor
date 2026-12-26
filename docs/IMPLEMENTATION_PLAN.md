@@ -87,6 +87,8 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 
 **Pronto quando:** o caso 13 passa.
 
+**Situação:** T-22 e T-23 concluídas, com o caso 13 coberto por respostas simuladas. Falta confirmar com uma chave da OpenWeather.
+
 ## Fase 7: Qualidade e segurança
 
 | Tarefa | O que fazer | Requisitos | Depende de |
@@ -102,7 +104,7 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 
 | Tarefa | O que fazer | Requisitos | Depende de |
 | --- | --- | --- | --- |
-| T-28 | Publicar as páginas de privacidade e termos, a atribuição e o nome final | Políticas do Google | D-07 |
+| T-28 | Publicar as páginas de privacidade e termos, a atribuição, incluindo o logo da OpenWeather, e o nome final | Políticas do Google | D-07 |
 | T-29 | Publicar com variáveis por ambiente, limite por IP, domínio na chave do Google e consulta de logs | RNF-06 | T-24 a T-28, D-11 |
 
 **Pronto quando:** a produção responde aos casos de uso com dados reais, as chaves estão restritas e um alerta de gasto está ativo.

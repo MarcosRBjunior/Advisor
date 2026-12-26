@@ -98,7 +98,7 @@ fix(map): skip the search when the viewport is unchanged
 | `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Navegador | Mapa e autocomplete; restrita por domínio |
 | `PLACES_PROVIDER` | Servidor | `rapidapi` ou `fixture` |
 | `RAPIDAPI_KEY` | Servidor | Lugares |
-| `OPENWEATHER_API_KEY` | Servidor | Clima |
+| `OPENWEATHER_API_KEY` | Servidor | Clima; opcional, sem ela usa dados de exemplo |
 
 - `.env.example` lista todas as variáveis, sem valores reais. `.env*.local` nunca entra no Git.
 - O ambiente é validado ao iniciar; com variável obrigatória ausente, o servidor registra o motivo e responde 500 a tudo.

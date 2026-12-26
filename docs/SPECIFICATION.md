@@ -426,7 +426,7 @@ As entidades abaixo existem em memória, como contratos TypeScript.
 | Coordinates | Ponto | `lat` −90 a 90; `lng` −180 a 180 |
 | Bounds | Área visível | `south`, `west`, `north`, `east`; `south < north`; `west > east` indica a linha de data |
 | Destination | Cidade buscada | `id`, `name`, `coordinates` |
-| Weather | Clima atual | `temperatureC`, `description`, `iconCode`, `observedAt` (ISO 8601) |
+| Weather | Clima atual | `temperatureC`, `description`, `iconCode`, `observedAt` (ISO 8601), `attribution` (crédito exigido pela fonte, ou `null` nos dados de exemplo) |
 | PlaceFilters | Filtros | `category`, `minRating: number \| null` |
 
 ### Modelo conceitual
@@ -492,7 +492,11 @@ Objetivo: clima atual de um ponto. Requisito: R-13. Parâmetros obrigatórios: `
     "temperatureC": 24.3,
     "description": "céu limpo",
     "iconCode": "01d",
-    "observedAt": "2026-12-25T15:00:00Z"
+    "observedAt": "2026-12-25T15:00:00.000Z",
+    "attribution": {
+      "label": "Weather data provided by OpenWeather",
+      "url": "https://openweathermap.org"
+    }
   }
 }
 ```
@@ -588,7 +592,7 @@ Situação verificada em 25/12/2026 **[EXTERNO]**. "Host ativo" quer dizer que o
 | --- | --- | --- | --- |
 | travel-advisor (RapidAPI) | Lugares | Host ativo; dados não testados. Plano Basic: grátis, 500 requisições/mês, limite rígido | Provedor principal no plano gratuito (D-02), sujeito a T-02 |
 | Open Weather Map (RapidAPI) | Clima | Host ativo; não testado | Usar a API direta da OpenWeather (D-08) |
-| OpenWeather direta | Clima | Plano gratuito: 60 chamadas/min e 1 milhão/mês. Consulta por nome está obsoleta | Consultar por coordenada, `units=metric`, `lang=pt_br` |
+| OpenWeather direta | Clima | Plano gratuito: 60 chamadas/min e 1 milhão/mês. Consulta por nome está obsoleta | Consultar por coordenada, `units=metric`, `lang=pt_br`. Exige crédito visível com texto, link e logo |
 | FoodKit.io | Lugares, secundária | **Link do PDF retorna 404** | Inviável; ver D-02 |
 | Maps JavaScript API | Mapa | Ativa | Conforme o PDF |
 | Places API (New) | Autocomplete | O autocomplete antigo não aceita clientes novos desde 01/03/2025 | Usar `AutocompleteSuggestion`. **Exige habilitar uma API que o PDF não cita** |
@@ -774,7 +778,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 - **Importa porque** o clima não aparece no wireframe, e "tempo" pode ser atual ou previsão.
 - **Opções:** (a) clima atual no header; (b) atual no topo da lista; (c) previsão de vários dias, com mais espaço e outro endpoint.
-- **Recomendação:** (b), sem competir com a busca. O endpoint do PDF (`/find`) sugere clima atual.
+- **Adotado, por recomendação:** (b), sem competir com a busca. O endpoint do PDF (`/find`) sugere clima atual.
 
 ### D-05 Onde o mapa abre sem geolocalização?
 
@@ -798,7 +802,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 - **Importa porque** o PDF indica a RapidAPI, mas a fonte original tem plano gratuito documentado.
 - **Opções:** (a) RapidAPI, uma chave só, com intermediário; (b) direta, uma chave a mais e documentação oficial.
-- **Recomendação:** (b).
+- **Adotado, por recomendação:** (b). Sem a chave, o servidor usa dados de exemplo.
 
 ### D-09 Quem cria e paga as contas?
 

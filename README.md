@@ -2,7 +2,7 @@
 
 Guia de viagens em mapa: busque um destino e veja restaurantes, atrações e hotéis da região.
 
-**Situação:** lista, filtros, mapa e busca de destino prontos, com dados de exemplo. Próximos passos: validar com as chaves reais e adicionar o clima.
+**Situação:** lista, filtros, mapa, busca de destino e clima prontos, com dados de exemplo. Próximo passo: validar com as chaves reais.
 
 ## Como rodar
 
