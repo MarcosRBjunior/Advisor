@@ -3,6 +3,7 @@
 import { useCallback, useReducer } from "react";
 
 import { Notice } from "@/components/ui/Notice";
+import { SearchBox } from "@/features/destinations/components/SearchBox";
 import { MapPanel } from "@/features/map/components/MapPanel";
 import { useGoogleMaps } from "@/features/map/hooks/useGoogleMaps";
 import { PlaceFilters } from "@/features/places/components/PlaceFilters";
@@ -45,7 +46,14 @@ export function ExploreScreen() {
 
   return (
     <div className="flex min-h-dvh flex-col md:h-dvh">
-      <Header />
+      <Header>
+        <SearchBox
+          isAvailable={mapStatus !== "unavailable"}
+          onSelect={(destination) =>
+            dispatch({ type: "destinationSelected", destination })
+          }
+        />
+      </Header>
       <main className="grid min-h-0 flex-1 md:grid-cols-[24rem_1fr]">
         <section
           aria-labelledby="places-title"

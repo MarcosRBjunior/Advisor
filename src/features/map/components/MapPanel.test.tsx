@@ -24,6 +24,7 @@ vi.mock("@react-google-maps/api", () => ({
       () =>
         onLoad({
           getZoom: () => map.zoom,
+          setZoom: () => {},
           getBounds: () => ({ toJSON: () => map.bounds }),
         }),
       [onLoad],

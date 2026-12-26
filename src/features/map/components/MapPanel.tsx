@@ -7,6 +7,7 @@ import type { Bounds, Coordinates } from "@/lib/geo";
 import { messages } from "@/lib/messages";
 
 import type { GoogleMapsStatus } from "../hooks/useGoogleMaps";
+import { useZoomOnMove } from "../hooks/useZoomOnMove";
 import { readArea } from "../read-area";
 import { PlaceMarker } from "./PlaceMarker";
 
@@ -39,6 +40,7 @@ export function MapPanel({
   onSelect,
 }: MapPanelProps) {
   const [map, setMap] = useState<google.maps.Map | null>(null);
+  useZoomOnMove(map, center, INITIAL_ZOOM);
 
   if (status === "loading") return null;
 

@@ -42,6 +42,26 @@ describe("exploreReducer", () => {
     );
   });
 
+  it("moves to the destination, even before the location is known", () => {
+    const destination = {
+      id: "bh",
+      name: "Belo Horizonte",
+      coordinates: { lat: -19.92, lng: -43.94 },
+    };
+    const state = exploreReducer(
+      { ...initialExploreState, area },
+      { type: "destinationSelected", destination },
+    );
+
+    expect(state).toMatchObject({
+      center: destination.coordinates,
+      area: null,
+    });
+    expect(exploreReducer(state, { type: "locationSettled", position })).toBe(
+      state,
+    );
+  });
+
   it("tells a wide area apart from an unknown one", () => {
     expect(initialExploreState.isAreaTooWide).toBe(false);
     expect(

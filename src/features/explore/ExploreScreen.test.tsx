@@ -55,7 +55,8 @@ describe("ExploreScreen", () => {
 
     await userEvent.selectOptions(rating, "4 ou mais");
     expect(cardTitles()).toEqual(["restaurants A"]);
-    expect(screen.getByRole("status")).toHaveTextContent("1 lugar");
+    const list = screen.getByRole("region", { name: "Restaurantes" });
+    expect(within(list).getByRole("status")).toHaveTextContent("1 lugar");
 
     await userEvent.selectOptions(rating, "4,5 ou mais");
     expect(

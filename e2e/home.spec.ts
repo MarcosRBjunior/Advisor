@@ -50,3 +50,12 @@ test.describe("with a known location", () => {
     expect(Number(searches[0]?.searchParams.get("south"))).toBeCloseTo(-22.41);
   });
 });
+
+test("explains that search is unavailable without the map service", async ({
+  page,
+}) => {
+  const search = page.getByRole("combobox", { name: "Buscar destino" });
+
+  await expect(search).toBeDisabled();
+  await expect(search).toHaveAttribute("placeholder", "Busca indisponível");
+});

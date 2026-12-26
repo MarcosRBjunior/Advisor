@@ -1,3 +1,4 @@
+import type { Destination } from "@/features/destinations/types";
 import type { MinRating } from "@/features/places/filter-places";
 import type { PlaceCategory } from "@/features/places/types";
 import type { Bounds, Coordinates } from "@/lib/geo";
@@ -19,6 +20,7 @@ export type ExploreAction =
   | { type: "categoryChanged"; category: PlaceCategory }
   | { type: "minRatingChanged"; minRating: MinRating }
   | { type: "locationSettled"; position: Coordinates | null }
+  | { type: "destinationSelected"; destination: Destination }
   | { type: "mapInteracted" }
   | { type: "areaChanged"; area: Bounds | null }
   | { type: "placeSelected"; placeId: string };
@@ -49,6 +51,15 @@ export function exploreReducer(
       return action.position
         ? { ...state, isLocating: false, center: action.position, area: null }
         : { ...state, isLocating: false };
+    case "destinationSelected":
+      return {
+        ...state,
+        center: action.destination.coordinates,
+        // Nothing was searched yet while locating, so skip the old area.
+        area: state.isLocating ? null : state.area,
+        isLocating: false,
+        selectedPlaceId: null,
+      };
     case "mapInteracted":
       return state.isLocating ? { ...state, isLocating: false } : state;
     case "areaChanged":
