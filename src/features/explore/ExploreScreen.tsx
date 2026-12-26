@@ -17,6 +17,7 @@ import { messages } from "@/lib/messages";
 
 import { exploreReducer, initialExploreState } from "./explore-reducer";
 import { Header } from "./Header";
+import { LegalLinks } from "./LegalLinks";
 
 /** Half the side, in degrees, of the area searched when there is no map. */
 const AREA_WITHOUT_MAP = 0.05;
@@ -115,6 +116,7 @@ export function ExploreScreen() {
                 }
               />
             )}
+            <LegalLinks />
           </div>
         </section>
         <section

@@ -16,7 +16,7 @@ function count(value: number, singular: string, plural: string): string {
 const TRY_LATER = "O serviço está indisponível. Tente novamente em instantes.";
 const UNEXPECTED = "Algo deu errado. Tente novamente.";
 
-/** Every text shown in the interface. */
+/** Every text of the interface, except the legal pages. */
 export const messages = {
   app: { name: "Travel Advisor", tagline: "Explore novos lugares" },
   destination: {
@@ -67,6 +67,11 @@ export const messages = {
     temperature: (celsius: number) => `${Math.round(celsius) + 0} °C`,
     observedAt: (iso: string) => `Atualizado às ${time.format(new Date(iso))}`,
     unavailable: "Clima indisponível.",
+  },
+  legal: {
+    title: "Informações legais",
+    privacy: "Privacidade",
+    terms: "Termos de uso",
   },
   view: { showMap: "Ver mapa", showList: "Ver lista" },
   map: {
