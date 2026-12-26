@@ -53,6 +53,8 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 
 **Pronto quando:** os casos 2, 3, 4 e 6 passam.
 
+**Situação:** T-13 a T-15 concluídas, com os casos cobertos. Falta T-01: o mapa foi conferido no modo de desenvolvimento do Google, ainda sem uma chave do projeto.
+
 ## Fase 4: Lista e filtros
 
 | Tarefa | O que fazer | Requisitos | Depende de |
@@ -63,7 +65,7 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 
 **Pronto quando:** os casos 7, 8, 9 e 11 passam, e lista e mapa mostram o mesmo conjunto.
 
-**Situação:** T-12 e T-17 a T-19 concluídas, com os quatro casos cobertos. A comparação com o mapa espera T-15.
+**Situação:** T-12 e T-17 a T-19 concluídas, com os quatro casos cobertos.
 
 ## Fase 5: Busca de destino (fecha o MVP)
 

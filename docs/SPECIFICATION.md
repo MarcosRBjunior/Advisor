@@ -780,7 +780,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 - **Importa porque** muita gente nega a permissão.
 - **Opções:** (a) Belo Horizonte, exemplo do wireframe; (b) outra cidade; (c) mapa amplo pedindo uma busca, sem gastar cota.
-- **Recomendação:** (a).
+- **Adotado, por recomendação:** (a).
 
 ### D-06 Como fica no celular?
 
