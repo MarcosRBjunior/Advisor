@@ -100,6 +100,15 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 
 **Pronto quando:** os 15 casos críticos passam no CI.
 
+**Situação:** T-24 a T-27 concluídas. Falta o caso 10, que depende de T-09. Medição local com o Lighthouse em 26/12/2026, com dados de exemplo e sem chave válida do Google:
+
+| | Desempenho | Acessibilidade | LCP | CLS |
+| --- | --- | --- | --- | --- |
+| Desktop | 99 | 100 | 1,0 s | 0,001 |
+| Celular | 100 | 100 | 0,8 s | 0 |
+
+Repetir em produção, com fotos reais. O INP só pode ser medido com visitantes reais.
+
 ## Fase 8: Publicação e observabilidade
 
 | Tarefa | O que fazer | Requisitos | Depende de |

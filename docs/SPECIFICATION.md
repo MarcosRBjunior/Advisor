@@ -215,7 +215,7 @@ Todas as funcionalidades são públicas: a permissão é "Visitante" em todas (s
 | RNF-07 | Acessibilidade WCAG 2.2 AA | [PROPOSTA] | Teclado completo; axe sem violações críticas |
 | RNF-08 | Falha isolada por bloco | [PROPOSTA] | Clima fora do ar não derruba a lista |
 | RNF-09 | Interface em pt-BR | [INFERÊNCIA] do wireframe | Textos em um módulo único |
-| RNF-10 | Responsividade | [PENDÊNCIA] D-06 | — |
+| RNF-10 | Responsividade | [PROPOSTA] D-06 | Abaixo de 768 px, lista e mapa se alternam |
 | RNF-11 | Metas de desempenho | [PROPOSTA] | LCP ≤ 2,5 s, INP ≤ 200 ms e CLS ≤ 0,1 |
 
 # 6. Regras de negócio
@@ -629,7 +629,7 @@ Todos os itens são **[PROPOSTA]**.
 | Uso abusivo | Limite por IP na hospedagem. Contador em memória não basta com várias instâncias |
 | Chamadas indevidas a outros endereços | Hosts dos provedores fixos no código; o cliente nunca envia URL |
 | Conteúdo externo | React escapa textos; URLs limitadas a http(s); sem HTML bruto |
-| Cabeçalhos | CSP compatível com Google Maps, `nosniff`, `Referrer-Policy`, e geolocalização só para a própria origem |
+| Cabeçalhos | CSP com nonce por requisição, compatível com Google Maps (por isso as páginas são dinâmicas), `nosniff`, `Referrer-Policy`, e geolocalização só para a própria origem |
 | Privacidade | Coordenada do usuário não é gravada; logs sem parâmetros de localização. A área visível é enviada ao provedor, e a página de privacidade informa isso |
 | Dependências | Lockfile, atualização automática e auditoria no CI |
 
@@ -640,10 +640,10 @@ Todos os itens são **[PROPOSTA]**.
 | Unitário | Vitest | Normalizadores, filtro, validação, reducer |
 | Componentes e hooks | Vitest e Testing Library | Estados, teclado, cancelamento |
 | Integração e API | Vitest e MSW | Rotas com provedor simulado |
-| E2E | Playwright | UC-01 a UC-05, com provedor de exemplo |
+| E2E | Playwright | UC-01 a UC-05, com provedor de exemplo e Google Maps simulado |
 | Acessibilidade | axe no Playwright | Tela em cada estado |
 | Segurança | Vitest e script de CI | Chaves ausentes do pacote; URLs maliciosas |
-| Desempenho | Lighthouse CI | RNF-11 |
+| Desempenho | Lighthouse, medido localmente | RNF-11 |
 | Permissões | — | Não há perfis; testa-se apenas a permissão de geolocalização |
 
 O CI nunca chama provedores reais.
@@ -735,7 +735,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 | Importante, depois | RF-10 | O próprio PDF chama de "nível extra" |
 | Importante, depois | RNF-07 e RNF-11 completos | A base entra desde o início; a auditoria vem com a tela pronta |
 | Melhorias futuras | Agrupar marcadores; URL compartilhável | Não estão no PDF; o agrupamento resolveria a sobreposição visível no wireframe |
-| Depende de decisão | Layout mobile (D-06), segundo provedor (D-02), favoritos e contas (D-10) | Sem definição no PDF |
+| Depende de decisão | Segundo provedor (D-02), favoritos e contas (D-10) | Sem definição no PDF |
 
 # 20. Riscos
 
@@ -790,7 +790,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 - **Importa porque** o PDF só mostra desktop, e duas colunas não cabem em tela pequena.
 - **Opções:** (a) só desktop; (b) mapa em cima e lista embaixo; (c) alternar entre lista e mapa.
-- **Recomendação:** (c). Mantém cada bloco utilizável.
+- **Adotado, por recomendação:** (c). Mantém cada bloco utilizável.
 
 ### D-07 Qual será o nome público?
 

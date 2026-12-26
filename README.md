@@ -26,9 +26,9 @@ Para ver o mapa e buscar cidades, preencha `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` no 
 | `npm run lint` | Regras de código |
 | `npm run typecheck` | Tipos |
 | `npm test` | Testes unitários e de componentes |
-| `npm run build && npm run test:e2e` | Testes no navegador |
+| `npm run build:e2e && npm run test:e2e` | Chaves fora do pacote e testes no navegador |
 
-Antes do primeiro E2E: `npx playwright install --only-shell chromium`.
+Antes do primeiro E2E: `npx playwright install --only-shell chromium`. O `build:e2e` usa chaves falsas; rode `npm run build` antes de `npm start`.
 
 ## Documentação
 
