@@ -40,6 +40,8 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 
 **Pronto quando:** os casos críticos 1, 10, 12 e 15 passam.
 
+**Situação:** T-07, T-08, T-10 e T-11 concluídas, com os casos 1, 12 e 15 cobertos. Falta T-09, que traz o caso 10 e espera a chave da RapidAPI.
+
 ## Fase 3: Mapa
 
 | Tarefa | O que fazer | Requisitos | Depende de |

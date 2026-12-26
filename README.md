@@ -2,7 +2,7 @@
 
 Guia de viagens em mapa: busque um destino e veja restaurantes, atrações e hotéis da região.
 
-**Situação:** fase 1 (fundação) concluída. Próxima: dados de lugares.
+**Situação:** fundação e API de lugares prontas, com dados de exemplo. Próxima fase: mapa.
 
 ## Como rodar
 

@@ -456,7 +456,7 @@ Objetivo: lugares de uma categoria em uma área. Requisitos: R-12, R-28.
 | `south`, `north` | number | Sim | −90 a 90, `south < north` |
 | `west`, `east` | number | Sim | −180 a 180 |
 
-Área acima do tamanho máximo retorna 400; o valor será calibrado com respostas reais.
+Área com mais de 5 graus de altura ou largura retorna 400. O valor é provisório e será calibrado com respostas reais (T-02).
 
 ```json
 {
