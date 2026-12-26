@@ -13,6 +13,7 @@ const envSchema = z
   .object({
     PLACES_PROVIDER: z.enum(["fixture", "rapidapi"]).default("fixture"),
     RAPIDAPI_KEY: optionalSecret,
+    OPENWEATHER_API_KEY: optionalSecret,
   })
   .superRefine((env, ctx) => {
     if (env.PLACES_PROVIDER === "rapidapi" && !env.RAPIDAPI_KEY) {

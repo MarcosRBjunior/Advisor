@@ -7,6 +7,8 @@ export const UPSTREAM_TIMEOUT_MS = 8_000;
 interface FetchUpstreamOptions {
   headers?: Record<string, string>;
   timeoutMs?: number;
+  /** Reuses successful answers. Only for providers that allow caching. */
+  cacheSeconds?: number;
 }
 
 /**
@@ -15,12 +17,18 @@ interface FetchUpstreamOptions {
  */
 export async function fetchUpstream(
   url: URL,
-  { headers, timeoutMs = UPSTREAM_TIMEOUT_MS }: FetchUpstreamOptions = {},
+  {
+    headers,
+    timeoutMs = UPSTREAM_TIMEOUT_MS,
+    cacheSeconds,
+  }: FetchUpstreamOptions = {},
 ): Promise<unknown> {
   try {
     const response = await fetch(url, {
       headers,
-      cache: "no-store",
+      ...(cacheSeconds
+        ? { next: { revalidate: cacheSeconds } }
+        : { cache: "no-store" as const }),
       signal: AbortSignal.timeout(timeoutMs),
     });
 

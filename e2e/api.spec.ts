@@ -17,3 +17,15 @@ test("serves sample places from the running application", async ({
   const { data } = await response.json();
   expect(data[0]).toMatchObject({ category: "hotels" });
 });
+
+test("serves sample weather from the running application", async ({
+  request,
+}) => {
+  const response = await request.get("/api/weather", {
+    params: { lat: -20, lng: -43.9 },
+  });
+
+  expect(response.ok()).toBe(true);
+  const { data } = await response.json();
+  expect(data).toMatchObject({ temperatureC: 22, attribution: null });
+});
