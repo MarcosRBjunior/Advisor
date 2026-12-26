@@ -1,3 +1,4 @@
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Skeleton } from "@/components/ui/Skeleton";
 import type { Coordinates } from "@/lib/geo";
 import { messages } from "@/lib/messages";
@@ -63,14 +64,9 @@ export function CityWeather({ cityName, coordinates }: CityWeatherProps) {
               {attribution && (
                 <>
                   {" · "}
-                  <a
-                    href={attribution.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline focus-visible:outline-2 focus-visible:outline-accent"
-                  >
+                  <ExternalLink href={attribution.url}>
                     {attribution.label}
-                  </a>
+                  </ExternalLink>
                 </>
               )}
             </p>

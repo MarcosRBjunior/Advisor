@@ -1,3 +1,4 @@
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { FallbackImage } from "@/components/ui/FallbackImage";
 import { Rating } from "@/components/ui/Rating";
 import { toExternalUrl } from "@/lib/external-url";
@@ -17,7 +18,7 @@ export function PlaceCard({ place, isSelected = false }: PlaceCardProps) {
   const links = [
     { label: text.tripadvisor, href: toExternalUrl(place.tripadvisorUrl) },
     { label: text.website, href: toExternalUrl(place.websiteUrl) },
-  ].filter((link) => link.href !== null);
+  ].flatMap(({ label, href }) => (href ? [{ label, href }] : []));
 
   return (
     <article
@@ -47,16 +48,10 @@ export function PlaceCard({ place, isSelected = false }: PlaceCardProps) {
       {links.length > 0 && (
         <div className="flex justify-between border-t border-line px-4 py-3 text-sm">
           {links.map(({ label, href }) => (
-            <a
-              key={label}
-              href={href ?? undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent"
-            >
+            <ExternalLink key={label} href={href}>
               {label}{" "}
               <span className="sr-only">{text.opensInNewTab(place.name)}</span>
-            </a>
+            </ExternalLink>
           ))}
         </div>
       )}
