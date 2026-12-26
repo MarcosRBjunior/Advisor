@@ -63,6 +63,8 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 
 **Pronto quando:** os casos 7, 8, 9 e 11 passam, e lista e mapa mostram o mesmo conjunto.
 
+**Situação:** T-12 e T-17 a T-19 concluídas, com os quatro casos cobertos. A comparação com o mapa espera T-15.
+
 ## Fase 5: Busca de destino (fecha o MVP)
 
 | Tarefa | O que fazer | Requisitos | Depende de |

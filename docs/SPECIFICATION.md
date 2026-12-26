@@ -768,7 +768,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 - **Importa porque** muda os resultados; o PDF mostra um único exemplo.
 - **Opções:** (a) 4,0 ou mais; (b) estritamente acima, que esconde lugares com exatamente 4,0.
-- **Recomendação:** (a), com "Todas", "3 ou mais", "4 ou mais" e "4,5 ou mais".
+- **Adotado, por recomendação:** (a), com "Todas", "3 ou mais", "4 ou mais" e "4,5 ou mais".
 
 ### D-04 Que clima mostrar, e onde?
 
