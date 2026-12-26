@@ -1,0 +1,100 @@
+# PLANO DE IMPLEMENTAÇÃO
+
+Sequência de execução da [especificação](SPECIFICATION.md). Cada tarefa vira uma issue e, em geral, um pull request. Testes fazem parte da própria tarefa.
+
+As fases 2 e 3 podem andar em paralelo. A exceção é T-15, que espera T-11. O MVP termina na fase 5. Não há fase de banco de dados nem de autenticação, porque o produto não usa nenhum dos dois.
+
+## Fase 0: Preparação
+
+Objetivo: eliminar as incertezas externas antes de escrever código.
+
+| Tarefa | O que fazer | Requisitos | Depende de |
+| --- | --- | --- | --- |
+| T-01 | Criar a chave do Google com Maps JavaScript API e Places API (New), restrição por domínio, cota diária e alerta de gasto. Criar as contas RapidAPI e OpenWeather | R-20, R-29 | D-09 |
+| T-02 | Testar o travel-advisor nas três categorias. Registrar endpoints, parâmetros, campos, hosts das imagens, limites, preço e termos. Montar exemplos sintéticos com o mesmo formato | R-12 | T-01, D-02 |
+
+**Pronto quando:** a fonte de dados está confirmada, ou D-02 foi reaberta com evidências.
+Se as chaves de dados atrasarem, as fases seguintes avançam com o provedor de exemplo; T-09 espera.
+
+## Fase 1: Fundação
+
+| Tarefa | O que fazer | Requisitos | Depende de |
+| --- | --- | --- | --- |
+| T-03 | Gerar o projeto com `create-next-app` (TypeScript, Tailwind, ESLint, App Router, `src/`). Gerar em pasta temporária e copiar, pois a raiz já tem arquivos. Remover o conteúdo de demonstração | R-16, R-18, R-21 | — |
+| T-04 | Ativar TypeScript estrito, Prettier e regras de lint, incluindo a proibição de `useEffect` em componentes | R-25, R-26 | T-03 |
+| T-05 | Configurar Vitest, Testing Library, MSW, Playwright e o CI | — | T-03 |
+| T-06 | Validar o ambiente com Zod e publicar `.env.example` | RNF-05 | T-03 |
+| T-16 | Criar as peças `Rating`, `Select`, `Skeleton` e `PlaceImage` | R-25 | T-04 |
+
+**Pronto quando:** um clone novo instala, testa e compila seguindo o README, e o CI está verde.
+
+## Fase 2: Dados de lugares
+
+| Tarefa | O que fazer | Requisitos | Depende de |
+| --- | --- | --- | --- |
+| T-07 | Criar os tipos do domínio, a porta `PlacesProvider` e o adaptador de exemplo | R-12, R-30 | T-06 |
+| T-08 | Criar a base HTTP: timeout, erros padronizados e logs com id da requisição | RNF-08 | T-06 |
+| T-09 | Criar o adaptador travel-advisor com validação e normalização | R-12 | T-02, T-07, T-08 |
+| T-10 | Expor `GET /api/places` | R-12 | T-07, T-08 |
+| T-11 | Criar `usePlaces` com cancelamento e estados | R-28 | T-10 |
+
+**Pronto quando:** os casos críticos 1, 10, 12 e 15 passam.
+
+## Fase 3: Mapa
+
+| Tarefa | O que fazer | Requisitos | Depende de |
+| --- | --- | --- | --- |
+| T-12 | Montar o header, as duas colunas e o reducer da exploração | R-02, R-24 | T-04 |
+| T-13 | Criar `MapPanel` com zoom, `onIdle`, zoom mínimo e estado de erro | R-11, R-14, R-17, R-19 | T-01, T-12 |
+| T-14 | Criar `useGeolocation` e a posição alternativa | R-27 | T-13, D-05 |
+| T-15 | Criar `PlaceMarker` e a seleção compartilhada com a lista | R-10 | T-11, T-13, T-16 |
+
+**Pronto quando:** os casos 2, 3, 4 e 6 passam.
+
+## Fase 4: Lista e filtros
+
+| Tarefa | O que fazer | Requisitos | Depende de |
+| --- | --- | --- | --- |
+| T-17 | Criar `PlaceCard` com links seguros | R-08, R-09 | T-07, T-16 |
+| T-18 | Criar `PlaceList` com todos os estados | R-07 | T-11, T-17 |
+| T-19 | Criar os filtros e o título por categoria | R-04, R-05, R-06 | T-18, D-03 |
+
+**Pronto quando:** os casos 7, 8, 9 e 11 passam, e lista e mapa mostram o mesmo conjunto.
+
+## Fase 5: Busca de destino (fecha o MVP)
+
+| Tarefa | O que fazer | Requisitos | Depende de |
+| --- | --- | --- | --- |
+| T-20 | Criar `useDestinationSearch` com pausa e token de sessão | R-22 | T-13, D-01 |
+| T-21 | Criar `SearchBox` acessível e mover o mapa na seleção | R-03, R-23 | T-20 |
+
+**Pronto quando:** o caso 5 passa e UC-01 a UC-05 funcionam, exceto o clima.
+
+## Fase 6: Clima
+
+| Tarefa | O que fazer | Requisitos | Depende de |
+| --- | --- | --- | --- |
+| T-22 | Criar o adaptador OpenWeather e `GET /api/weather`, com cache de 10 min | R-13 | T-01, T-08, D-08 |
+| T-23 | Criar `useWeather` e a exibição | R-13 | T-21, T-22, D-04 |
+
+**Pronto quando:** o caso 13 passa.
+
+## Fase 7: Qualidade e segurança
+
+| Tarefa | O que fazer | Requisitos | Depende de |
+| --- | --- | --- | --- |
+| T-24 | Aplicar cabeçalhos, CSP e a verificação de chaves no pacote | RNF-05 | Fase 5 |
+| T-25 | Revisar acessibilidade e implementar o layout mobile | RNF-07, RNF-10 | Fase 5, D-06 |
+| T-26 | Completar os E2E de UC-01 a UC-05 | R-15 | Fase 5 |
+| T-27 | Medir e ajustar o desempenho, com foco nos marcadores | RNF-11 | Fase 5 |
+
+**Pronto quando:** os 15 casos críticos passam no CI.
+
+## Fase 8: Publicação e observabilidade
+
+| Tarefa | O que fazer | Requisitos | Depende de |
+| --- | --- | --- | --- |
+| T-28 | Publicar as páginas de privacidade e termos, a atribuição e o nome final | Políticas do Google | D-07 |
+| T-29 | Publicar com variáveis por ambiente, limite por IP, domínio na chave do Google e consulta de logs | RNF-06 | T-24 a T-28, D-11 |
+
+**Pronto quando:** a produção responde aos casos de uso com dados reais, as chaves estão restritas e um alerta de gasto está ativo.
