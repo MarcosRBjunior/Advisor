@@ -18,6 +18,14 @@ const UNEXPECTED = "Algo deu errado. Tente novamente.";
 /** Every text shown in the interface. */
 export const messages = {
   app: { name: "Travel Advisor", tagline: "Explore novos lugares" },
+  destination: {
+    label: "Buscar destino",
+    placeholder: "Digite uma cidade",
+    unavailable: "Busca indisponível",
+    loading: "Buscando destinos…",
+    empty: "Nenhum destino encontrado.",
+    failed: "Não foi possível buscar destinos.",
+  },
   category: {
     restaurants: "Restaurantes",
     attractions: "Atrações",
