@@ -93,7 +93,7 @@ Todas as funcionalidades são públicas: a permissão é "Visitante" em todas (s
 
 - **Objetivo:** levar o mapa ao destino digitado.
 - **Entrada:** texto no campo do header.
-- **Processamento:** aguarda uma pausa na digitação, pede sugestões ao Google Places e, na seleção, obtém coordenadas e área recomendada.
+- **Processamento:** aguarda uma pausa na digitação, pede sugestões ao Google Places e, na seleção, obtém as coordenadas. Sugere só cidades **[INFERÊNCIA]**, porque o clima é por cidade (R-13).
 - **Saída:** lista de sugestões; mapa reposicionado; destino gravado como "cidade buscada".
 - **Regras:** RN-01, RN-02, RN-03.
 - **Validações:** texto sem espaços nas pontas; mínimo de 3 caracteres **[PROPOSTA]**.
@@ -304,9 +304,9 @@ sequenceDiagram
   H->>P: sugestões + token de sessão
   P-->>H: lista
   V->>H: seleciona
-  H->>P: localização e área
+  H->>P: localização
   P-->>H: coordenadas
-  H->>M: enquadra a área
+  H->>M: centraliza com zoom que permite busca
   par Lugares
     M->>S: GET /api/places (onIdle)
     S->>T: consulta com chave privada
@@ -425,7 +425,7 @@ As entidades abaixo existem em memória, como contratos TypeScript.
 | --- | --- | --- |
 | Coordinates | Ponto | `lat` −90 a 90; `lng` −180 a 180 |
 | Bounds | Área visível | `south`, `west`, `north`, `east`; `south < north`; `west > east` indica a linha de data |
-| Destination | Cidade buscada | `id`, `label`, `coordinates`, `viewport: Bounds \| null` |
+| Destination | Cidade buscada | `id`, `name`, `coordinates` |
 | Weather | Clima atual | `temperatureC`, `description`, `iconCode`, `observedAt` (ISO 8601) |
 | PlaceFilters | Filtros | `category`, `minRating: number \| null` |
 
@@ -434,7 +434,7 @@ As entidades abaixo existem em memória, como contratos TypeScript.
 ```mermaid
 erDiagram
   DESTINATION ||--o| WEATHER : "tem"
-  DESTINATION ||--o| BOUNDS : "sugere"
+  DESTINATION ||--o| BOUNDS : "centraliza"
   BOUNDS ||--o{ PLACE : "contém"
   PLACE_FILTERS ||--o{ PLACE : "seleciona"
   PLACE ||--o| COORDINATES : "fica em"
@@ -567,7 +567,7 @@ A posição de `WeatherBadge` depende de D-04.
 | `useGeolocation` | Posição do usuário, uma vez | [PDF] R-27 |
 | `usePlaces` | Lugares por área e categoria, com cancelamento | [PDF] R-28 |
 | `useWeather` | Clima do destino | [PDF] R-13 |
-| `useDestinationSearch` | Sugestões e seleção | [PDF] R-22, R-23 |
+| `useDestinationSuggestions` | Sugestões e seleção | [PDF] R-22, R-23 |
 | `useDebouncedValue` | Pausa na digitação | [PROPOSTA] |
 
 ### Correções ao texto do PDF
@@ -756,7 +756,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 - **Importa porque** o PDF pede interação "a cada `onKeyDown`", mas esse evento ocorre antes de o texto mudar e dispara até com setas e Shift.
 - **Opções:** (a) literal, com consultas atrasadas em uma letra e mais custo; (b) mudança de valor com pausa de 300 ms, e `onKeyDown` para o teclado.
-- **Recomendação:** (b).
+- **Adotado, por recomendação:** (b).
 
 ### D-02 De onde virão os dados de lugares?
 
@@ -850,7 +850,7 @@ O detalhamento está em [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 | --- | --- | --- | --- | --- | --- |
 | R-01, R-31 | Todas | — | Hooks (seção 13) | RNF-03 | T-04 |
 | R-02 | — | — | `Header` | Nome visível | T-12 |
-| R-03, R-22, R-23 | RF-01 | RN-01 a 03 | `SearchBox`, `useDestinationSearch` | RF-01 | T-20, T-21 |
+| R-03, R-22, R-23 | RF-01 | RN-01 a 03 | `SearchBox`, `useDestinationSuggestions` | RF-01 | T-20, T-21 |
 | R-04, R-05 | RF-06 | RN-15, 16 | `PlaceFilters` | RF-06 | T-19 |
 | R-06 | RF-07 | RN-17, 18 | `PlaceFilters` | RF-07 | T-19 |
 | R-07, R-28 | RF-05 | RN-07, 09, 10 | `/api/places`, `usePlaces`, `PlaceList` | RF-05 | T-10, T-11, T-18 |

@@ -71,10 +71,12 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 
 | Tarefa | O que fazer | Requisitos | Depende de |
 | --- | --- | --- | --- |
-| T-20 | Criar `useDestinationSearch` com pausa e token de sessão | R-22 | T-13, D-01 |
+| T-20 | Criar `useDestinationSuggestions` com pausa e token de sessão | R-22 | T-13, D-01 |
 | T-21 | Criar `SearchBox` acessível e mover o mapa na seleção | R-03, R-23 | T-20 |
 
 **Pronto quando:** o caso 5 passa e UC-01 a UC-05 funcionam, exceto o clima.
+
+**Situação:** T-20 e T-21 concluídas, com o caso 5 coberto por respostas simuladas. Falta confirmar as sugestões reais com a chave de T-01.
 
 ## Fase 6: Clima
 

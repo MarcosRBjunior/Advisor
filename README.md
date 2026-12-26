@@ -2,7 +2,7 @@
 
 Guia de viagens em mapa: busque um destino e veja restaurantes, atrações e hotéis da região.
 
-**Situação:** lista, filtros e mapa prontos, com dados de exemplo. Próxima fase: busca de destino.
+**Situação:** lista, filtros, mapa e busca de destino prontos, com dados de exemplo. Próximos passos: validar com as chaves reais e adicionar o clima.
 
 ## Como rodar
 
@@ -16,7 +16,7 @@ npm run dev
 
 O app abre em http://localhost:3000. Os lugares são fictícios e se repetem em qualquer região.
 
-Para ver o mapa, preencha `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` no `.env.local`. Sem ela, a lista funciona normalmente.
+Para ver o mapa e buscar cidades, preencha `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` no `.env.local`. Sem ela, a lista funciona normalmente.
 
 ## Verificações
 
