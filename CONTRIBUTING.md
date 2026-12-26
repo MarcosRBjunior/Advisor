@@ -59,7 +59,7 @@ Regras do projeto. O que pode ser verificado por ferramenta deve falhar no CI, e
 
 ## Git
 
-Fluxo: branch curta a partir da principal → pull request → CI verde → squash merge. Não há commit direto na principal.
+Fluxo: branch curta a partir da principal → pull request → CI verde → rebase merge, que preserva os commits. Não há commit direto na principal.
 
 Branches: `<tipo>/<descrição-curta>`, por exemplo `feat/place-list`.
 
