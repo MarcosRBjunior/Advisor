@@ -4,6 +4,7 @@ import type { ApiFailureCode } from "./api-client";
 
 const integer = new Intl.NumberFormat("pt-BR");
 const oneDecimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+const time = new Intl.DateTimeFormat("pt-BR", { timeStyle: "short" });
 const pluralRules = new Intl.PluralRules("pt-BR");
 
 function count(value: number, singular: string, plural: string): string {
@@ -59,6 +60,13 @@ export const messages = {
     empty: "Nenhum lugar nesta área.",
     emptyFilter: "Nenhum lugar com essa avaliação.",
     retry: "Tentar novamente",
+  },
+  weather: {
+    title: (city: string) => `Clima em ${city}`,
+    // Adding zero turns -0 into 0.
+    temperature: (celsius: number) => `${Math.round(celsius) + 0} °C`,
+    observedAt: (iso: string) => `Atualizado às ${time.format(new Date(iso))}`,
+    unavailable: "Clima indisponível.",
   },
   map: {
     title: "Mapa",

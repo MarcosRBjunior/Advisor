@@ -14,6 +14,8 @@ export interface ExploreState {
   /** Searching waits for the location, to avoid spending quota twice. */
   isLocating: boolean;
   selectedPlaceId: string | null;
+  /** The searched city. Moving the map does not change it. */
+  destination: Destination | null;
 }
 
 export type ExploreAction =
@@ -34,6 +36,7 @@ export const initialExploreState: ExploreState = {
   isAreaTooWide: false,
   isLocating: true,
   selectedPlaceId: null,
+  destination: null,
 };
 
 export function exploreReducer(
@@ -54,6 +57,7 @@ export function exploreReducer(
     case "destinationSelected":
       return {
         ...state,
+        destination: action.destination,
         center: action.destination.coordinates,
         // Nothing was searched yet while locating, so skip the old area.
         area: state.isLocating ? null : state.area,

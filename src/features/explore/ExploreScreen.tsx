@@ -10,6 +10,7 @@ import { PlaceFilters } from "@/features/places/components/PlaceFilters";
 import { PlaceList } from "@/features/places/components/PlaceList";
 import { filterByRating } from "@/features/places/filter-places";
 import { usePlaces } from "@/features/places/hooks/usePlaces";
+import { CityWeather } from "@/features/weather/components/CityWeather";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { boundsAround, type Coordinates } from "@/lib/geo";
 import { messages } from "@/lib/messages";
@@ -22,7 +23,7 @@ const AREA_WITHOUT_MAP = 0.05;
 
 export function ExploreScreen() {
   const [state, dispatch] = useReducer(exploreReducer, initialExploreState);
-  const { category, minRating, center, selectedPlaceId } = state;
+  const { category, minRating, center, selectedPlaceId, destination } = state;
 
   const mapStatus = useGoogleMaps();
   useGeolocation(
@@ -60,6 +61,12 @@ export function ExploreScreen() {
           className="flex min-h-0 flex-col"
         >
           <div className="flex flex-col gap-4 p-4">
+            {destination && (
+              <CityWeather
+                cityName={destination.name}
+                coordinates={destination.coordinates}
+              />
+            )}
             <h2 id="places-title" className="text-xl font-semibold">
               {messages.category[category]}
             </h2>
