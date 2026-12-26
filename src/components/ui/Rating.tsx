@@ -20,7 +20,7 @@ export function Rating({ value }: RatingProps) {
     <span
       role="img"
       aria-label={messages.rating.value(value, MAX_RATING)}
-      className="relative inline-block leading-none whitespace-nowrap text-star-empty"
+      className="relative inline-block w-fit leading-none whitespace-nowrap text-star-empty"
     >
       <span aria-hidden="true">{STARS}</span>
       <span

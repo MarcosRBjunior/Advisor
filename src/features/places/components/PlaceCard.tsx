@@ -3,13 +3,16 @@ import { Rating } from "@/components/ui/Rating";
 import { toExternalUrl } from "@/lib/external-url";
 import { messages } from "@/lib/messages";
 
+import { useScrollIntoView } from "../hooks/useScrollIntoView";
 import type { Place } from "../types";
 
 interface PlaceCardProps {
   place: Place;
+  isSelected?: boolean;
 }
 
-export function PlaceCard({ place }: PlaceCardProps) {
+export function PlaceCard({ place, isSelected = false }: PlaceCardProps) {
+  const ref = useScrollIntoView<HTMLElement>(isSelected);
   const text = messages.place;
   const links = [
     { label: text.tripadvisor, href: toExternalUrl(place.tripadvisorUrl) },
@@ -17,7 +20,11 @@ export function PlaceCard({ place }: PlaceCardProps) {
   ].filter((link) => link.href !== null);
 
   return (
-    <article className="overflow-hidden rounded-lg border border-line bg-surface">
+    <article
+      ref={ref}
+      aria-current={isSelected}
+      className="overflow-hidden rounded-lg border border-line bg-surface aria-[current=true]:border-accent aria-[current=true]:ring-2 aria-[current=true]:ring-accent"
+    >
       <FallbackImage
         src={place.imageUrl}
         alt={text.photo(place.name)}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { containsPoint, longitudeSpan } from "./geo";
+import { boundsAround, containsPoint, longitudeSpan } from "./geo";
 
 const city = { south: -20, west: -44, north: -19, east: -43 };
 const acrossDateLine = { south: -20, west: 170, north: -10, east: -170 };
@@ -28,4 +28,10 @@ describe("containsPoint", () => {
 it("measures the longitude span across the date line", () => {
   expect(longitudeSpan(city)).toBe(1);
   expect(longitudeSpan(acrossDateLine)).toBe(20);
+});
+
+it("builds an area that can cross the date line", () => {
+  const area = boundsAround({ lat: 0, lng: 179.5 }, 1);
+
+  expect(area).toEqual({ south: -1, west: 178.5, north: 1, east: -179.5 });
 });

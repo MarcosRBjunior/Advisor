@@ -1,3 +1,4 @@
+import { Notice } from "@/components/ui/Notice";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { messages } from "@/lib/messages";
 
@@ -11,6 +12,7 @@ interface PlaceListProps {
   state: PlacesState;
   /** The places left after filtering, shared with the map. */
   visiblePlaces: Place[];
+  selectedPlaceId: string | null;
   onRetry: () => void;
   onClearRating: () => void;
 }
@@ -27,7 +29,8 @@ export function PlaceList(props: PlaceListProps) {
 }
 
 function describeStatus({ state, visiblePlaces }: PlaceListProps): string {
-  if (state.status === "loading") return messages.places.loading;
+  if (state.status === "idle" || state.status === "loading")
+    return messages.places.loading;
   if (state.status === "success") {
     return messages.places.found(visiblePlaces.length);
   }
@@ -37,12 +40,12 @@ function describeStatus({ state, visiblePlaces }: PlaceListProps): string {
 function PlaceListContent({
   state,
   visiblePlaces,
+  selectedPlaceId,
   onRetry,
   onClearRating,
 }: PlaceListProps) {
   switch (state.status) {
     case "idle":
-      return null;
     case "loading":
       return (
         <div className="flex flex-col gap-4">
@@ -66,7 +69,10 @@ function PlaceListContent({
         <ul className="flex flex-col gap-4">
           {visiblePlaces.map((place) => (
             <li key={place.id}>
-              <PlaceCard place={place} />
+              <PlaceCard
+                place={place}
+                isSelected={place.id === selectedPlaceId}
+              />
             </li>
           ))}
         </ul>
@@ -80,30 +86,4 @@ function PlaceListContent({
         />
       );
   }
-}
-
-interface NoticeProps {
-  text: string;
-  role?: "alert";
-  action?: { label: string; onClick: () => void };
-}
-
-function Notice({ text, role, action }: NoticeProps) {
-  return (
-    <div
-      role={role}
-      className="flex flex-col items-center gap-3 rounded-lg border border-line bg-surface p-6 text-center"
-    >
-      <p>{text}</p>
-      {action && (
-        <button
-          type="button"
-          onClick={action.onClick}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          {action.label}
-        </button>
-      )}
-    </div>
-  );
 }

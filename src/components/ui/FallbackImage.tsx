@@ -24,7 +24,7 @@ export function FallbackImage({
   const isAvailable = src !== null && src !== failedSrc;
 
   return (
-    <div className={`relative overflow-hidden bg-canvas ${className}`}>
+    <span className={`relative block overflow-hidden bg-canvas ${className}`}>
       {isAvailable ? (
         <Image
           src={src}
@@ -37,7 +37,7 @@ export function FallbackImage({
           onError={() => setFailedSrc(src)}
         />
       ) : (
-        <div
+        <span
           role="img"
           aria-label={messages.image.unavailable(alt)}
           className="flex h-full items-center justify-center text-ink-muted"
@@ -54,8 +54,8 @@ export function FallbackImage({
             <circle cx="8.5" cy="10" r="1.5" />
             <path d="m4 18 5.5-5 3.5 3 3-2.5 5 4.5" />
           </svg>
-        </div>
+        </span>
       )}
-    </div>
+    </span>
   );
 }

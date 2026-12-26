@@ -52,7 +52,12 @@ export const messages = {
     emptyFilter: "Nenhum lugar com essa avaliação.",
     retry: "Tentar novamente",
   },
-  map: { title: "Mapa", pending: "O mapa será exibido aqui." },
+  map: {
+    title: "Mapa",
+    unavailable: "Não foi possível carregar o mapa.",
+    reload: "Recarregar página",
+    zoomIn: "Aproxime o mapa para ver os lugares.",
+  },
   error: {
     INVALID_PARAMS: UNEXPECTED,
     INTERNAL_ERROR: UNEXPECTED,
