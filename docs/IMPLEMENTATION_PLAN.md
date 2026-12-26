@@ -116,4 +116,6 @@ Repetir em produção, com fotos reais. O INP só pode ser medido com visitantes
 | T-28 | Publicar as páginas de privacidade e termos, a atribuição, incluindo o logo da OpenWeather, e o nome final | Políticas do Google | D-07 |
 | T-29 | Publicar com variáveis por ambiente, limite por IP, domínio na chave do Google e consulta de logs | RNF-06 | T-24 a T-28, D-11 |
 
+**Situação:** as páginas de privacidade e termos de T-28 estão prontas. Faltam o nome final (D-07), o logo da OpenWeather e T-29.
+
 **Pronto quando:** a produção responde aos casos de uso com dados reais, as chaves estão restritas e um alerta de gasto está ativo.
