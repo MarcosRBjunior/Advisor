@@ -24,7 +24,7 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 | T-04 | Ativar TypeScript estrito, Prettier e regras de lint, incluindo a proibição de `useEffect` em componentes | R-25, R-26 | T-03 |
 | T-05 | Configurar Vitest, Testing Library, MSW, Playwright e o CI | — | T-03 |
 | T-06 | Validar o ambiente com Zod e publicar `.env.example` | RNF-05 | T-03 |
-| T-16 | Criar as peças `Rating`, `Select`, `Skeleton` e `PlaceImage` | R-25 | T-04 |
+| T-16 | Criar as peças `Rating`, `Select`, `Skeleton` e `FallbackImage` | R-25 | T-04 |
 
 **Pronto quando:** um clone novo instala, testa e compila seguindo o README, e o CI está verde.
 

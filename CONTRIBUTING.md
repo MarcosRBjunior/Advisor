@@ -1,6 +1,6 @@
 # Padrões de desenvolvimento
 
-Regras do projeto. O que pode ser verificado por ferramenta deve falhar no CI, em vez de depender de revisão. As ferramentas citadas entram na fase 1 do [plano](docs/IMPLEMENTATION_PLAN.md).
+Regras do projeto. O que pode ser verificado por ferramenta deve falhar no CI, em vez de depender de revisão. Variáveis e verificações de fases futuras do [plano](docs/IMPLEMENTATION_PLAN.md) entram junto com a funcionalidade.
 
 ## Idioma
 
@@ -101,7 +101,7 @@ fix(map): skip the search when the viewport is unchanged
 | `OPENWEATHER_API_KEY` | Servidor | Clima |
 
 - `.env.example` lista todas as variáveis, sem valores reais. `.env*.local` nunca entra no Git.
-- O ambiente é validado ao iniciar; variável obrigatória ausente interrompe a execução.
+- O ambiente é validado ao iniciar; com variável obrigatória ausente, o servidor registra o motivo e responde 500 a tudo.
 - Use chaves diferentes para desenvolvimento e produção.
 - Chave vazada deve ser revogada na hora. Apagar o commit não resolve.
 

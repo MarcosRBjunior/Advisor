@@ -544,7 +544,7 @@ flowchart TD
   P --> PL[PlaceList]
   PL --> PC[PlaceCard]
   PC --> RT[Rating]
-  PC --> IM[PlaceImage]
+  PC --> IM[FallbackImage]
   M --> PM[PlaceMarker]
   PM --> RT
   PM --> IM
