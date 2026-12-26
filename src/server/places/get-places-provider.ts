@@ -3,14 +3,13 @@ import "server-only";
 import { getEnv } from "../env";
 import { fixturePlacesProvider } from "./fixture/fixture-places-provider";
 import type { PlacesProvider } from "./places-provider";
+import { createTravelAdvisorProvider } from "./travel-advisor/travel-advisor-provider";
 
 export function getPlacesProvider(): PlacesProvider {
-  const { PLACES_PROVIDER: provider } = getEnv();
+  const { PLACES_PROVIDER: provider, RAPIDAPI_KEY: apiKey } = getEnv();
 
-  switch (provider) {
-    case "fixture":
-      return fixturePlacesProvider;
-    case "rapidapi":
-      throw new Error("The rapidapi places provider is not available yet");
-  }
+  // The environment check guarantees the key when this provider is chosen.
+  return provider === "rapidapi" && apiKey
+    ? createTravelAdvisorProvider(apiKey)
+    : fixturePlacesProvider;
 }
