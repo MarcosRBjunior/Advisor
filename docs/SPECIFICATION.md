@@ -60,7 +60,7 @@ Login, cadastro de usuários, favoritos, reservas, pagamentos, avaliações escr
 
 Aplicação web de uma tela para explorar uma região **[PDF R-15, R-24]**. O usuário busca um destino ou move o mapa, e o app mostra restaurantes, atrações ou hotéis daquela área, ao mesmo tempo em lista e em marcadores. O clima da cidade buscada é o nível extra.
 
-O mapa é a peça central **[PROPOSTA]**: buscar um destino e obter a geolocalização apenas movem o mapa, e é a área visível que dispara a consulta de lugares. Um único gatilho evita chamadas duplicadas.
+O mapa é a peça central **[PROPOSTA]**: buscar um destino e obter a geolocalização apenas movem o mapa, e é a área visível que define a consulta de lugares. Um único gatilho evita chamadas duplicadas.
 
 # 2. Objetivos
 
@@ -127,7 +127,7 @@ Todas as funcionalidades são públicas: a permissão é "Visitante" em todas (s
 - **Regras:** RN-07, RN-08, RN-09.
 - **Validações:** limites válidos; zoom mínimo para consultar.
 - **Exceções:** falha ao carregar o Google Maps → aviso com "Tentar novamente" no painel do mapa.
-- **Aceite:** arrastar o mapa gera uma consulta após a parada, nenhuma durante o movimento, e nenhuma se a área não mudou.
+- **Aceite:** a primeira área é consultada sozinha, assim como a de um destino escolhido. Depois, mover o mapa só mostra o botão "Buscar nesta área", porque cada consulta gasta 2 das 500 requisições mensais.
 
 ### RF-04 Ver lugares no mapa (R-10)
 
@@ -228,7 +228,7 @@ Todas as funcionalidades são públicas: a permissão é "Visitante" em todas (s
 | RN-04 | A geolocalização é pedida uma única vez | [PDF] R-27 |
 | RN-05 | A coordenada do usuário não é salva nem registrada em log | [PROPOSTA] |
 | RN-06 | Ação do usuário tem prioridade sobre geolocalização tardia | [PROPOSTA] |
-| RN-07 | Lugares são consultados pela área visível | [INFERÊNCIA] R-19, R-28 |
+| RN-07 | Lugares são consultados pela área visível, a pedido quando o visitante move o mapa | [INFERÊNCIA] R-19, R-28 |
 | RN-08 | Abaixo do zoom mínimo não há consulta; aparece "Aproxime o mapa" | [PROPOSTA] |
 | RN-09 | Só a última consulta vale; as anteriores são canceladas | [PROPOSTA] |
 | RN-10 | Lista e mapa usam o mesmo conjunto filtrado | [INFERÊNCIA] R-24 |
@@ -590,13 +590,21 @@ Situação verificada em 25/12/2026 **[EXTERNO]**. "Host ativo" quer dizer que o
 
 | Serviço | Papel | Situação | Decisão |
 | --- | --- | --- | --- |
-| travel-advisor (RapidAPI) | Lugares | Host ativo; dados não testados. Plano Basic: grátis, 500 requisições/mês, limite rígido | Provedor principal no plano gratuito (D-02), sujeito a T-02 |
+| travel-advisor (RapidAPI) | Lugares | Testado em 26/12/2026: as buscas antigas por área (`list-in-boundary`) foram desativadas, e as `v2` funcionam. Plano Basic: grátis, 500 requisições/mês, limite rígido | Provedor principal no plano gratuito (D-02) |
 | Open Weather Map (RapidAPI) | Clima | Host ativo; não testado | Usar a API direta da OpenWeather (D-08) |
 | OpenWeather direta | Clima | Plano gratuito: 60 chamadas/min e 1 milhão/mês. Consulta por nome está obsoleta | Consultar por coordenada, `units=metric`, `lang=pt_br`. Exige crédito visível com texto, link e logo |
 | FoodKit.io | Lugares, secundária | **Link do PDF retorna 404** | Inviável; ver D-02 |
 | Maps JavaScript API | Mapa | Ativa | Conforme o PDF |
 | Places API (New) | Autocomplete | O autocomplete antigo não aceita clientes novos desde 01/03/2025 | Usar `AutocompleteSuggestion`. **Exige habilitar uma API que o PDF não cita** |
 | Terra (Tripadvisor oficial) | Alternativa | Substitui a Content API, encerrada em 31/08/2026 | Avaliar em D-02 |
+
+**travel-advisor na prática** (formato observado, sem documentação completa do provedor):
+
+- `POST {categoria}/v2/list` com `boundingBox` devolve até 30 lugares da área, sem coordenadas. O `geoId` enviado não limita o resultado.
+- `POST locations/v2/list-nearby`, a partir do primeiro lugar da lista e filtrado por tipo, devolve as posições de lugares próximos.
+- A lista mostra todos; o mapa marca só os que têm posição (de 13 a 30 por busca nos testes), concentrados em volta do primeiro.
+- Endereço exigiria mais uma requisição por lugar. Endereço, telefone e site ficam ausentes, e o card leva à página do Tripadvisor.
+- Erros também chegam com HTTP 200; por isso toda resposta é validada.
 
 **Terra em números:** 1.000 itens grátis uma única vez, depois US$ 0,015 por item na primeira faixa. Com 20 itens por página, a cota grátis cobre 50 páginas, e cada página seguinte custa US$ 0,30. A busca por área tem limite de 1 requisição por segundo, e a versão com dados completos só devolve lugares previamente liberados na conta. Combina mal com mapa de navegação livre.
 
@@ -766,7 +774,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 - **Importa porque** a API principal não foi testada com chave e a secundária do PDF não existe mais no link indicado.
 - **Opções:** (a) travel-advisor na RapidAPI, fiel ao PDF, com licença incerta; (b) Terra, oficial, porém paga e limitada para navegação livre; (c) Google Places, um fornecedor a menos, mas sem link do Tripadvisor (R-09) e com custo próprio; (d) só dados de exemplo, sem custo, mas não é um guia real.
-- **Decisão:** (a), no plano gratuito (500 requisições por mês, com bloqueio ao atingir o limite), e dados de exemplo para testes e demonstração. Se T-02 falhar, a alternativa é o Google Places.
+- **Decisão:** (a), no plano gratuito (500 requisições por mês, com bloqueio ao atingir o limite), e dados de exemplo para testes e demonstração. T-02 confirmou que é viável, com as limitações da seção 14. Se a API mudar de novo, a alternativa é o Google Places.
 
 ### D-03 "Acima ★★★★" inclui a nota 4,0? Quais são as opções?
 

@@ -2,7 +2,7 @@
 
 Guia de viagens em mapa: busque um destino e veja restaurantes, atrações e hotéis da região.
 
-**Situação:** lista, filtros, mapa, busca de destino e clima prontos, com dados de exemplo. Próximo passo: validar com as chaves reais.
+**Situação:** lista, filtros, mapa, busca de destino e clima prontos. Os lugares podem vir de dados de exemplo ou do travel-advisor (`PLACES_PROVIDER=rapidapi`), em que cada busca gasta 2 das 500 requisições mensais do plano gratuito. Próximo passo: validar o mapa e o clima com chaves reais.
 
 ## Como rodar
 

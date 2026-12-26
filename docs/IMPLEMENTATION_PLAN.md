@@ -40,7 +40,7 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 
 **Pronto quando:** os casos críticos 1, 10, 12 e 15 passam.
 
-**Situação:** T-07, T-08, T-10 e T-11 concluídas, com os casos 1, 12 e 15 cobertos. Falta T-09, que traz o caso 10 e espera a chave da RapidAPI.
+**Situação:** concluída, com os casos 1, 10, 12 e 15 cobertos. T-02 e T-09 foram conferidas com dados reais nas três categorias em 26/12/2026.
 
 ## Fase 3: Mapa
 
@@ -100,7 +100,7 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 
 **Pronto quando:** os 15 casos críticos passam no CI.
 
-**Situação:** T-24 a T-27 concluídas. Falta o caso 10, que depende de T-09. Medição local com o Lighthouse em 26/12/2026, com dados de exemplo e sem chave válida do Google:
+**Situação:** T-24 a T-27 concluídas. Medição local com o Lighthouse em 26/12/2026, com dados de exemplo e sem chave válida do Google:
 
 | | Desempenho | Acessibilidade | LCP | CLS |
 | --- | --- | --- | --- | --- |
