@@ -14,7 +14,7 @@ Objetivo: eliminar as incertezas externas antes de escrever código.
 | T-02 | Testar o travel-advisor nas três categorias. Registrar endpoints, parâmetros, campos, hosts das imagens, limites, preço e termos. Montar exemplos sintéticos com o mesmo formato | R-12 | T-01, D-02 |
 
 **Pronto quando:** a fonte de dados está confirmada, ou D-02 foi reaberta com evidências.
-Se as chaves de dados atrasarem, as fases seguintes avançam com o provedor de exemplo; T-09 espera.
+Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase 1 e as tarefas T-07, T-08, T-10 e T-11 não dependem de chaves. T-01 é necessária para T-13, e T-02 para T-09.
 
 ## Fase 1: Fundação
 

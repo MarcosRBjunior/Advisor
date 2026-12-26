@@ -586,7 +586,7 @@ Situação verificada em 25/12/2026 **[EXTERNO]**. "Host ativo" quer dizer que o
 
 | Serviço | Papel | Situação | Decisão |
 | --- | --- | --- | --- |
-| travel-advisor (RapidAPI) | Lugares | Host ativo; dados, plano e limites não testados | Provedor principal, conforme o PDF, sujeito a T-02 |
+| travel-advisor (RapidAPI) | Lugares | Host ativo; dados não testados. Plano Basic: grátis, 500 requisições/mês, limite rígido | Provedor principal no plano gratuito (D-02), sujeito a T-02 |
 | Open Weather Map (RapidAPI) | Clima | Host ativo; não testado | Usar a API direta da OpenWeather (D-08) |
 | OpenWeather direta | Clima | Plano gratuito: 60 chamadas/min e 1 milhão/mês. Consulta por nome está obsoleta | Consultar por coordenada, `units=metric`, `lang=pt_br` |
 | FoodKit.io | Lugares, secundária | **Link do PDF retorna 404** | Inviável; ver D-02 |
@@ -600,6 +600,7 @@ Situação verificada em 25/12/2026 **[EXTERNO]**. "Host ativo" quer dizer que o
 
 Fontes:
 [travel-advisor](https://rapidapi.com/apidojo/api/travel-advisor) ·
+[planos da travel-advisor](https://rapidapi.com/apidojo/api/travel-advisor/pricing) ·
 [FoodKit](https://www.foodkit.io/restaurant-api-developers) ·
 [migração da Content API](https://docs.terra.tripadvisor.com/docs/faq) ·
 [preços da Terra](https://docs.terra.tripadvisor.com/docs/usage-based-pricing) ·
@@ -749,7 +750,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 # 21. DECISÕES NECESSÁRIAS
 
-**Bloqueiam o início:** D-02 e D-09. As demais têm um padrão recomendado que pode ser adotado e trocado depois.
+**Decididas em 25/12/2026:** D-02 e D-09. As demais têm um padrão recomendado que pode ser adotado e trocado depois.
 
 ### D-01 Consultar a cada tecla ou após uma pausa?
 
@@ -761,7 +762,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 - **Importa porque** a API principal não foi testada com chave e a secundária do PDF não existe mais no link indicado.
 - **Opções:** (a) travel-advisor na RapidAPI, fiel ao PDF, com licença incerta; (b) Terra, oficial, porém paga e limitada para navegação livre; (c) Google Places, um fornecedor a menos, mas sem link do Tripadvisor (R-09) e com custo próprio; (d) só dados de exemplo, sem custo, mas não é um guia real.
-- **Recomendação:** (a), com dados de exemplo para testes e demonstração. Reavaliar se T-02 falhar.
+- **Decisão:** (a), no plano gratuito (500 requisições por mês, com bloqueio ao atingir o limite), e dados de exemplo para testes e demonstração. Se T-02 falhar, a alternativa é o Google Places.
 
 ### D-03 "Acima ★★★★" inclui a nota 4,0? Quais são as opções?
 
@@ -803,7 +804,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 - **Importa porque** são necessárias chaves do Google, da RapidAPI e da OpenWeather, e o uso pode gerar cobrança.
 - **Opções:** (a) criar as contas agora, com teto de gasto; (b) começar com dados de exemplo e adiar as chaves de dados. O mapa ainda precisa da chave do Google.
-- **Recomendação:** (b) para não travar, com (a) antes do fim da fase 2.
+- **Decisão:** (b). A chave do Google é necessária na fase 3; a da RapidAPI, em T-02 e T-09.
 
 ### D-10 Haverá contas, favoritos ou roteiros?
 
