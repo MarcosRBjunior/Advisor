@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 
+import { messages } from "@/lib/messages";
+
 interface FallbackImageProps {
   src: string | null;
   alt: string;
@@ -37,7 +39,7 @@ export function FallbackImage({
       ) : (
         <div
           role="img"
-          aria-label={`${alt} (imagem indisponível)`}
+          aria-label={messages.image.unavailable(alt)}
           className="flex h-full items-center justify-center text-ink-muted"
         >
           <svg

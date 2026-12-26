@@ -1,0 +1,65 @@
+import type { PlaceCategory } from "@/features/places/types";
+
+import type { ApiFailureCode } from "./api-client";
+
+const integer = new Intl.NumberFormat("pt-BR");
+const oneDecimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+const pluralRules = new Intl.PluralRules("pt-BR");
+
+function count(value: number, singular: string, plural: string): string {
+  // CLDR has "one", "many" and "other" for Portuguese; 0 also resolves to "one".
+  const isSingular = value !== 0 && pluralRules.select(value) === "one";
+  return `${integer.format(value)} ${isSingular ? singular : plural}`;
+}
+
+const TRY_LATER = "O serviço está indisponível. Tente novamente em instantes.";
+const UNEXPECTED = "Algo deu errado. Tente novamente.";
+
+/** Every text shown in the interface. */
+export const messages = {
+  app: { name: "Travel Advisor", tagline: "Explore novos lugares" },
+  category: {
+    restaurants: "Restaurantes",
+    attractions: "Atrações",
+    hotels: "Hotéis",
+  } satisfies Record<PlaceCategory, string>,
+  filters: {
+    category: "Tipo",
+    rating: "Avaliação",
+    anyRating: "Todas",
+    minRating: (value: number) => `${oneDecimal.format(value)} ou mais`,
+    clearRating: "Limpar filtro",
+  },
+  rating: {
+    missing: "Sem nota",
+    value: (value: number, max: number) =>
+      `Nota ${oneDecimal.format(value)} de ${max}`,
+  },
+  image: { unavailable: (alt: string) => `${alt} (imagem indisponível)` },
+  place: {
+    photo: (name: string) => `Foto de ${name}`,
+    reviews: (value: number) => count(value, "avaliação", "avaliações"),
+    address: "Endereço:",
+    phone: "Telefone:",
+    tripadvisor: "Tripadvisor",
+    website: "Website",
+    opensInNewTab: (name: string) => `de ${name} (abre em nova aba)`,
+  },
+  places: {
+    loading: "Carregando lugares…",
+    found: (value: number) => count(value, "lugar", "lugares"),
+    empty: "Nenhum lugar nesta área.",
+    emptyFilter: "Nenhum lugar com essa avaliação.",
+    retry: "Tentar novamente",
+  },
+  map: { title: "Mapa", pending: "O mapa será exibido aqui." },
+  error: {
+    INVALID_PARAMS: UNEXPECTED,
+    INTERNAL_ERROR: UNEXPECTED,
+    UPSTREAM_ERROR: TRY_LATER,
+    UPSTREAM_TIMEOUT: "A busca demorou demais. Tente novamente.",
+    QUOTA_EXCEEDED: "O limite de consultas foi atingido. Tente mais tarde.",
+    RATE_LIMITED: "Muitas buscas em pouco tempo. Aguarde um instante.",
+    NETWORK_ERROR: "Sem conexão. Verifique sua internet e tente novamente.",
+  } satisfies Record<ApiFailureCode, string>,
+};
