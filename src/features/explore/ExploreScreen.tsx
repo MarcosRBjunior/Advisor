@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useReducer } from "react";
+import { useCallback, useReducer, useState } from "react";
 
 import { Notice } from "@/components/ui/Notice";
 import { SearchBox } from "@/features/destinations/components/SearchBox";
@@ -21,9 +21,18 @@ import { Header } from "./Header";
 /** Half the side, in degrees, of the area searched when there is no map. */
 const AREA_WITHOUT_MAP = 0.05;
 
+/**
+ * Both panels share one cell on small screens. The hidden one keeps its size,
+ * so the map neither reloads nor loses its visible area.
+ */
+const PANEL = "max-md:[grid-area:1/1]";
+
 export function ExploreScreen() {
   const [state, dispatch] = useReducer(exploreReducer, initialExploreState);
   const { category, minRating, center, selectedPlaceId, destination } = state;
+
+  // Only matters on small screens, where the list and the map take turns.
+  const [isMapShown, setIsMapShown] = useState(false);
 
   const mapStatus = useGoogleMaps();
   useGeolocation(
@@ -46,7 +55,7 @@ export function ExploreScreen() {
     places.status === "success" ? filterByRating(places.places, minRating) : [];
 
   return (
-    <div className="flex min-h-dvh flex-col md:h-dvh">
+    <div className="flex h-dvh flex-col">
       <Header>
         <SearchBox
           isAvailable={mapStatus !== "unavailable"}
@@ -55,10 +64,17 @@ export function ExploreScreen() {
           }
         />
       </Header>
-      <main className="grid min-h-0 flex-1 md:grid-cols-[24rem_1fr]">
+      <main className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] md:grid-cols-[24rem_1fr]">
+        <button
+          type="button"
+          onClick={() => setIsMapShown(!isMapShown)}
+          className="fixed bottom-6 left-1/2 z-10 -translate-x-1/2 rounded-full bg-accent px-5 py-3 font-medium text-surface shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+        >
+          {isMapShown ? messages.view.showList : messages.view.showMap}
+        </button>
         <section
           aria-labelledby="places-title"
-          className="flex min-h-0 flex-col"
+          className={`${PANEL} flex min-h-0 flex-col ${isMapShown ? "max-md:invisible" : ""}`}
         >
           <div className="flex flex-col gap-4 p-4">
             {destination && (
@@ -84,7 +100,7 @@ export function ExploreScreen() {
           <div
             // A new category starts from the top of the list.
             key={category}
-            className="min-h-0 flex-1 overflow-y-auto px-4 pb-4"
+            className="min-h-0 flex-1 overflow-y-auto px-4 pb-24 md:pb-4"
           >
             {state.isAreaTooWide && places.status === "idle" ? (
               <Notice text={messages.map.zoomIn} />
@@ -103,7 +119,7 @@ export function ExploreScreen() {
         </section>
         <section
           aria-label={messages.map.title}
-          className="order-first h-[45dvh] border-line bg-header md:order-none md:h-auto md:border-l"
+          className={`${PANEL} border-line bg-header md:border-l ${isMapShown ? "" : "max-md:invisible"}`}
         >
           <MapPanel
             status={mapStatus}

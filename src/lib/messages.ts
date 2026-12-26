@@ -68,6 +68,7 @@ export const messages = {
     observedAt: (iso: string) => `Atualizado às ${time.format(new Date(iso))}`,
     unavailable: "Clima indisponível.",
   },
+  view: { showMap: "Ver mapa", showList: "Ver lista" },
   map: {
     title: "Mapa",
     unavailable: "Não foi possível carregar o mapa.",
