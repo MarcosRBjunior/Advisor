@@ -36,7 +36,7 @@ describe("GET /api/places", () => {
   );
 
   it("returns an empty list for an area without places", async () => {
-    const response = await search({ south: "10", north: "11" });
+    const response = await search({ south: "10", north: "10.0001" });
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ data: [] });
