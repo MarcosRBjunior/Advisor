@@ -78,6 +78,7 @@ export const messages = {
     title: "Mapa",
     unavailable: "Não foi possível carregar o mapa.",
     reload: "Recarregar página",
+    searchArea: "Buscar nesta área",
     zoomIn: "Aproxime o mapa para ver os lugares.",
   },
   error: {

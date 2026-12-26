@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { exploreReducer, initialExploreState } from "./explore-reducer";
+import {
+  canSearchArea,
+  exploreReducer,
+  initialExploreState,
+} from "./explore-reducer";
 
 const area = { south: -20, west: -44, north: -19.9, east: -43.9 };
 const position = { lat: -22.36, lng: -47.38 };
@@ -67,5 +71,36 @@ describe("exploreReducer", () => {
     expect(
       exploreReducer(initialExploreState, { type: "areaChanged", area: null }),
     ).toMatchObject({ area: null, isAreaTooWide: true });
+  });
+
+  it("searches the first area alone, and later ones only when asked", () => {
+    const moved = { ...area, north: -19.8 };
+    const settled = { ...initialExploreState, isLocating: false };
+    const first = exploreReducer(settled, { type: "areaChanged", area });
+    expect(first.area).toEqual(area);
+    expect(canSearchArea(first)).toBe(false);
+
+    const second = exploreReducer(first, { type: "areaChanged", area: moved });
+    expect(second.area).toEqual(area);
+    expect(canSearchArea(second)).toBe(true);
+
+    const searched = exploreReducer(second, { type: "areaSearched" });
+    expect(searched.area).toEqual(moved);
+    expect(canSearchArea(searched)).toBe(false);
+  });
+
+  it("keeps the searched area while the map is too wide", () => {
+    const state = exploreReducer(
+      {
+        ...initialExploreState,
+        isLocating: false,
+        isSearchPending: false,
+        area,
+      },
+      { type: "areaChanged", area: null },
+    );
+
+    expect(state).toMatchObject({ area, isAreaTooWide: true });
+    expect(canSearchArea(state)).toBe(false);
   });
 });

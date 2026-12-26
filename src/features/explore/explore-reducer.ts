@@ -8,8 +8,12 @@ export interface ExploreState {
   minRating: MinRating;
   /** Where the application moves the map to; not where the visitor moved it. */
   center: Coordinates;
-  /** Visible area, or `null` while it is unknown or too wide. */
+  /** Searched area, or `null` before the first search. */
   area: Bounds | null;
+  /** Area on the map, or `null` while it is unknown or too wide. */
+  visibleArea: Bounds | null;
+  /** Search the next area that shows up, without waiting for the visitor. */
+  isSearchPending: boolean;
   isAreaTooWide: boolean;
   /** Searching waits for the location, to avoid spending quota twice. */
   isLocating: boolean;
@@ -25,6 +29,7 @@ export type ExploreAction =
   | { type: "destinationSelected"; destination: Destination }
   | { type: "mapInteracted" }
   | { type: "areaChanged"; area: Bounds | null }
+  | { type: "areaSearched" }
   | { type: "placeSelected"; placeId: string };
 
 export const initialExploreState: ExploreState = {
@@ -33,6 +38,8 @@ export const initialExploreState: ExploreState = {
   // Belo Horizonte, shown when the visitor's location is unknown.
   center: { lat: -19.93, lng: -43.935 },
   area: null,
+  visibleArea: null,
+  isSearchPending: true,
   isAreaTooWide: false,
   isLocating: true,
   selectedPlaceId: null,
@@ -52,7 +59,13 @@ export function exploreReducer(
       // The visitor already took control, so a late position must not move them.
       if (!state.isLocating) return state;
       return action.position
-        ? { ...state, isLocating: false, center: action.position, area: null }
+        ? {
+            ...state,
+            isLocating: false,
+            center: action.position,
+            area: null,
+            isSearchPending: true,
+          }
         : { ...state, isLocating: false };
     case "destinationSelected":
       return {
@@ -61,6 +74,7 @@ export function exploreReducer(
         center: action.destination.coordinates,
         // Nothing was searched yet while locating, so skip the old area.
         area: state.isLocating ? null : state.area,
+        isSearchPending: true,
         isLocating: false,
         selectedPlaceId: null,
       };
@@ -69,10 +83,43 @@ export function exploreReducer(
     case "areaChanged":
       return {
         ...state,
-        area: action.area,
+        visibleArea: action.area,
         isAreaTooWide: action.area === null,
+        // While locating nothing was searched yet, so follow the map.
+        ...(action.area &&
+          (state.isSearchPending || state.isLocating) && {
+            area: action.area,
+            isSearchPending: false,
+          }),
       };
+    case "areaSearched":
+      return state.visibleArea
+        ? { ...state, area: state.visibleArea, selectedPlaceId: null }
+        : state;
     case "placeSelected":
       return { ...state, selectedPlaceId: action.placeId };
   }
+}
+
+/** Whether the map shows an area other than the searched one. */
+export function canSearchArea({
+  area,
+  visibleArea,
+  isLocating,
+}: ExploreState): boolean {
+  return (
+    !isLocating &&
+    area !== null &&
+    visibleArea !== null &&
+    !isSameArea(area, visibleArea)
+  );
+}
+
+function isSameArea(a: Bounds, b: Bounds): boolean {
+  return (
+    a.south === b.south &&
+    a.west === b.west &&
+    a.north === b.north &&
+    a.east === b.east
+  );
 }

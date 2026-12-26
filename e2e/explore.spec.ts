@@ -60,16 +60,22 @@ test("UC-03: explores by moving the map", async ({ page, searches }) => {
   await page.mouse.move(1200, 200);
   await page.mouse.down();
   await page.mouse.move(1000, 400, { steps: 5 });
-  expect(searches).toHaveLength(1);
   await page.mouse.up();
+  const searchArea = page.getByRole("button", { name: "Buscar nesta área" });
+  await expect(searchArea).toBeVisible();
+  // Moving alone must not spend the provider quota.
+  expect(searches).toHaveLength(1);
+  await expectAccessible(page);
+  await searchArea.click();
   await expect.poll(() => searches.length).toBe(2);
+  await expect(searchArea).toBeHidden();
 
   const zoomOut = page.getByRole("button", { name: "zoom out" });
   for (let step = 0; step < 4; step += 1) await zoomOut.click();
   await expect(
     page.getByText("Aproxime o mapa para ver os lugares."),
   ).toBeVisible();
-  await expect(markers(page)).toHaveCount(0);
+  expect(searches).toHaveLength(2);
 });
 
 test("UC-04: refines the list and the map together", async ({ page }) => {

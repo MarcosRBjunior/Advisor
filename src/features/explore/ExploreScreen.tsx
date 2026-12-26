@@ -15,7 +15,11 @@ import { useGeolocation } from "@/hooks/useGeolocation";
 import { boundsAround, type Coordinates } from "@/lib/geo";
 import { messages } from "@/lib/messages";
 
-import { exploreReducer, initialExploreState } from "./explore-reducer";
+import {
+  canSearchArea,
+  exploreReducer,
+  initialExploreState,
+} from "./explore-reducer";
 import { Header } from "./Header";
 import { LegalLinks } from "./LegalLinks";
 
@@ -121,8 +125,28 @@ export function ExploreScreen() {
         </section>
         <section
           aria-label={messages.map.title}
-          className={`${PANEL} border-line bg-header md:border-l ${isMapShown ? "" : "max-md:invisible"}`}
+          className={`${PANEL} relative border-line bg-header md:border-l ${isMapShown ? "" : "max-md:invisible"}`}
         >
+          <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex justify-center">
+            {state.isAreaTooWide ? (
+              <p
+                role="status"
+                className="rounded-full bg-surface px-4 py-2 text-sm shadow-lg"
+              >
+                {messages.map.zoomIn}
+              </p>
+            ) : (
+              canSearchArea(state) && (
+                <button
+                  type="button"
+                  onClick={() => dispatch({ type: "areaSearched" })}
+                  className="pointer-events-auto rounded-full bg-surface px-4 py-2 text-sm font-medium text-accent shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {messages.map.searchArea}
+                </button>
+              )
+            )}
+          </div>
           <MapPanel
             status={mapStatus}
             center={center}
