@@ -1,15 +1,15 @@
 import { expect, expectAccessible, test } from "./fixtures";
 
-for (const { link, title, googleDocument } of [
+for (const { link, title, source } of [
   {
     link: "Privacidade",
     title: "Privacidade",
-    googleDocument: "https://policies.google.com/privacy",
+    source: "https://openfreemap.org/privacy/",
   },
   {
     link: "Termos de uso",
     title: "Termos de uso",
-    googleDocument: "https://policies.google.com/terms",
+    source: "https://www.openstreetmap.org/copyright",
   },
 ]) {
   test(`opens "${link}" from the main screen`, async ({ page }) => {
@@ -19,8 +19,8 @@ for (const { link, title, googleDocument } of [
     await expect(
       page.getByRole("heading", { level: 1, name: title }),
     ).toBeVisible();
-    // Google requires these documents to refer to its own.
-    await expect(page.locator(`a[href="${googleDocument}"]`)).toBeVisible();
+    // The map data must be credited, and its privacy policy disclosed.
+    await expect(page.locator(`a[href="${source}"]`)).toBeVisible();
     await expectAccessible(page);
 
     await page.getByRole("link", { name: "Travel Advisor" }).click();

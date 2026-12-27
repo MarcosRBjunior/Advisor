@@ -16,8 +16,12 @@ export default defineConfig([
       "no-restricted-imports": [
         "error",
         {
-          name: "@react-google-maps/api",
-          message: "Only src/features/map may depend on the map library.",
+          patterns: [
+            {
+              group: ["react-map-gl", "react-map-gl/*", "maplibre-gl"],
+              message: "Only src/features/map may depend on the map library.",
+            },
+          ],
         },
       ],
     },

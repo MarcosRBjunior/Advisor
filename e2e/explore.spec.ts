@@ -70,7 +70,7 @@ test("UC-03: explores by moving the map", async ({ page, searches }) => {
   await expect.poll(() => searches.length).toBe(2);
   await expect(searchArea).toBeHidden();
 
-  const zoomOut = page.getByRole("button", { name: "zoom out" });
+  const zoomOut = page.getByRole("button", { name: "Afastar" });
   for (let step = 0; step < 4; step += 1) await zoomOut.click();
   await expect(
     page.getByText("Aproxime o mapa para ver os lugares."),
@@ -137,16 +137,24 @@ test("has no detectable accessibility violations", async ({ page }) => {
   await expectAccessible(page);
 });
 
-test.describe("without Google Maps", () => {
+test.describe("without the map", () => {
   test.use({ isMapAvailable: false });
 
-  test("keeps the list working and explains the rest", async ({ page }) => {
+  test("keeps the list and the city search working", async ({
+    page,
+    searches,
+  }) => {
     await expect(
       page.getByText("Não foi possível carregar o mapa."),
     ).toBeVisible();
-    await expect(page.getByRole("combobox", search)).toBeDisabled();
     await expect(cards(page).first()).toBeVisible();
     await expectAccessible(page);
+
+    await page.getByRole("combobox", search).fill("Rio");
+    await page.getByRole("option", { name: /Rio Branco/ }).click();
+
+    await expect.poll(() => searches.length).toBe(2);
+    expect(Number(searches[1]?.get("north"))).toBeGreaterThan(-9.97);
   });
 });
 

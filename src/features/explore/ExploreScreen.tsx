@@ -5,7 +5,7 @@ import { useCallback, useReducer, useState } from "react";
 import { Notice } from "@/components/ui/Notice";
 import { SearchBox } from "@/features/destinations/components/SearchBox";
 import { MapPanel } from "@/features/map/components/MapPanel";
-import { useGoogleMaps } from "@/features/map/hooks/useGoogleMaps";
+import { useBaseMap } from "@/features/map/hooks/useBaseMap";
 import { PlaceFilters } from "@/features/places/components/PlaceFilters";
 import { PlaceList } from "@/features/places/components/PlaceList";
 import { filterByRating } from "@/features/places/filter-places";
@@ -39,7 +39,7 @@ export function ExploreScreen() {
   // Only matters on small screens, where the list and the map take turns.
   const [isMapShown, setIsMapShown] = useState(false);
 
-  const mapStatus = useGoogleMaps();
+  const { baseMap, fail: failMap } = useBaseMap();
   useGeolocation(
     useCallback(
       (position: Coordinates | null) =>
@@ -49,7 +49,7 @@ export function ExploreScreen() {
   );
 
   const area =
-    mapStatus === "unavailable"
+    baseMap.status === "unavailable"
       ? boundsAround(center, AREA_WITHOUT_MAP)
       : state.area;
   const { retry, ...places } = usePlaces(
@@ -63,7 +63,6 @@ export function ExploreScreen() {
     <div className="flex h-dvh flex-col">
       <Header>
         <SearchBox
-          isAvailable={mapStatus !== "unavailable"}
           onSelect={(destination) =>
             dispatch({ type: "destinationSelected", destination })
           }
@@ -73,7 +72,7 @@ export function ExploreScreen() {
         <button
           type="button"
           onClick={() => setIsMapShown(!isMapShown)}
-          className="fixed bottom-6 left-1/2 z-10 -translate-x-1/2 rounded-full bg-accent px-5 py-3 font-medium text-surface shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+          className="fixed bottom-16 left-1/2 z-10 -translate-x-1/2 rounded-full bg-accent px-5 py-3 font-medium text-surface shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
         >
           {isMapShown ? messages.view.showList : messages.view.showMap}
         </button>
@@ -105,7 +104,7 @@ export function ExploreScreen() {
           <div
             // A new category starts from the top of the list.
             key={category}
-            className="min-h-0 flex-1 overflow-y-auto px-4 pb-24 md:pb-4"
+            className="min-h-0 flex-1 overflow-y-auto px-4 pb-32 md:pb-4"
           >
             {state.isAreaTooWide && places.status === "idle" ? (
               <Notice text={messages.map.zoomIn} />
@@ -148,13 +147,14 @@ export function ExploreScreen() {
             )}
           </div>
           <MapPanel
-            status={mapStatus}
+            baseMap={baseMap}
             center={center}
             places={visiblePlaces}
             selectedPlaceId={selectedPlaceId}
             onAreaChange={(value) =>
               dispatch({ type: "areaChanged", area: value })
             }
+            onFailure={failMap}
             onInteraction={() => dispatch({ type: "mapInteracted" })}
             onSelect={(placeId) => dispatch({ type: "placeSelected", placeId })}
           />

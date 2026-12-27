@@ -8,8 +8,8 @@ import { samplePlace } from "../../../tests/sample-place";
 import { sampleWeather } from "../../../tests/sample-weather";
 import { ExploreScreen } from "./ExploreScreen";
 
-vi.mock("@/features/map/hooks/useGoogleMaps", () => ({
-  useGoogleMaps: () => "ready",
+vi.mock("@/features/map/hooks/useBaseMap", () => ({
+  useBaseMap: () => ({ baseMap: { status: "ready" } }),
 }));
 
 vi.mock("@/features/map/components/MapPanel", () => ({
@@ -30,11 +30,7 @@ vi.mock("@/features/destinations/suggest-destinations", () => ({
       id: "bh",
       name: "Belo Horizonte",
       region: "MG",
-      resolve: async () => ({
-        id: "bh",
-        name: "Belo Horizonte",
-        coordinates: { lat: -19.92, lng: -43.94 },
-      }),
+      coordinates: { lat: -19.92, lng: -43.94 },
     },
   ],
 }));

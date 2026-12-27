@@ -1,42 +1,52 @@
 import type { SuggestDestinations } from "./types";
 
-let sessionToken: google.maps.places.AutocompleteSessionToken | null = null;
+const SEARCH_URL = "https://geocoding-api.open-meteo.com/v1/search";
+const TIMEOUT_MS = 8_000;
+const MAX_SUGGESTIONS = 5;
 
-/** Suggests cities. Requires the Google Maps script to be loaded. */
+interface City {
+  id: number;
+  name: string;
+  latitude: number;
+  longitude: number;
+  /** GeoNames type of place: "PPL" and its variations are towns. */
+  feature_code: string;
+  admin1?: string;
+  country?: string;
+  population?: number;
+}
+
+// Districts inside a city share the prefix of towns.
+const isTown = ({ feature_code }: City) =>
+  feature_code.startsWith("PPL") && feature_code !== "PPLX";
+
+/** Suggests cities, with names in Portuguese. */
 export const suggestDestinations: SuggestDestinations = async (input) => {
-  const { AutocompleteSessionToken, AutocompleteSuggestion } =
-    (await google.maps.importLibrary("places")) as google.maps.PlacesLibrary;
-
-  // Typing and the final selection share a token to be billed as one session.
-  sessionToken ??= new AutocompleteSessionToken();
-
-  const { suggestions } =
-    await AutocompleteSuggestion.fetchAutocompleteSuggestions({
-      input,
-      sessionToken,
-      includedPrimaryTypes: ["(cities)"],
-      language: "pt-BR",
-    });
-
-  return suggestions.flatMap(({ placePrediction }) => {
-    if (!placePrediction) return [];
-
-    const id = placePrediction.placeId;
-    const name = placePrediction.mainText?.text ?? placePrediction.text.text;
-
-    return {
-      id,
-      name,
-      region: placePrediction.secondaryText?.text ?? "",
-      resolve: async () => {
-        // Loading the details ends the session, even when it fails.
-        sessionToken = null;
-        const place = placePrediction.toPlace();
-        await place.fetchFields({ fields: ["location"] });
-        if (!place.location) throw new Error("The place has no location");
-
-        return { id, name, coordinates: place.location.toJSON() };
-      },
-    };
+  const query = new URLSearchParams({
+    name: input,
+    language: "pt",
+    // Asks for more than needed because some results are left out.
+    count: "20",
   });
+  const response = await fetch(`${SEARCH_URL}?${query}`, {
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!response.ok) throw new Error(`City search failed: ${response.status}`);
+
+  // The service leaves `results` out when it finds nothing.
+  const { results = [] } = (await response.json()) as { results?: City[] };
+
+  return (
+    results
+      .filter(isTown)
+      // Hamlets often have no population and hide the well-known cities.
+      .sort((a, b) => Number(!a.population) - Number(!b.population))
+      .slice(0, MAX_SUGGESTIONS)
+      .map(({ id, name, latitude, longitude, admin1, country }) => ({
+        id: String(id),
+        name,
+        region: [admin1, country].filter(Boolean).join(", "),
+        coordinates: { lat: latitude, lng: longitude },
+      }))
+  );
 };

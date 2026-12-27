@@ -11,7 +11,6 @@ import type {
 } from "../types";
 
 interface SearchBoxProps {
-  isAvailable: boolean;
   onSelect: (destination: Destination) => void;
   suggest?: SuggestDestinations;
 }
@@ -19,7 +18,6 @@ interface SearchBoxProps {
 const text = messages.destination;
 
 export function SearchBox({
-  isAvailable,
   onSelect,
   suggest = suggestDestinations,
 }: SearchBoxProps) {
@@ -27,7 +25,6 @@ export function SearchBox({
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [hasFailed, setHasFailed] = useState(false);
 
   // A closed list needs no suggestions, so a selected name is not searched.
   const state = useDestinationSuggestions(isOpen ? query : "", suggest);
@@ -37,14 +34,10 @@ export function SearchBox({
   const listId = `${id}-list`;
   const optionId = (index: number) => `${id}-option-${index}`;
 
-  const select = async (suggestion: DestinationSuggestion) => {
+  const select = (suggestion: DestinationSuggestion) => {
     setQuery(suggestion.name);
     setIsOpen(false);
-    try {
-      onSelect(await suggestion.resolve());
-    } catch {
-      setHasFailed(true);
-    }
+    onSelect(suggestion);
   };
 
   const handleKeyDown = (event: KeyboardEvent) => {
@@ -63,7 +56,7 @@ export function SearchBox({
         setActiveIndex((activeIndex - 1 + length) % length);
         break;
       case "Enter":
-        void select(active);
+        select(active);
         break;
       default:
         return;
@@ -71,14 +64,12 @@ export function SearchBox({
     event.preventDefault();
   };
 
-  const status = hasFailed
-    ? text.failed
-    : {
-        idle: "",
-        loading: text.loading,
-        error: text.failed,
-        success: suggestions.length > 0 ? "" : text.empty,
-      }[state.status];
+  const status = {
+    idle: "",
+    loading: text.loading,
+    error: text.failed,
+    success: suggestions.length > 0 ? "" : text.empty,
+  }[state.status];
 
   return (
     <div className="relative w-full sm:w-72">
@@ -91,18 +82,16 @@ export function SearchBox({
         aria-controls={listId}
         aria-activedescendant={active && optionId(activeIndex)}
         autoComplete="off"
-        disabled={!isAvailable}
-        placeholder={isAvailable ? text.placeholder : text.unavailable}
+        placeholder={text.placeholder}
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);
           setIsOpen(true);
           setActiveIndex(0);
-          setHasFailed(false);
         }}
         onKeyDown={handleKeyDown}
         onBlur={() => setIsOpen(false)}
-        className="w-full rounded-md border border-line bg-surface px-3 py-2 placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed"
+        className="w-full rounded-md border border-line bg-surface px-3 py-2 placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-accent"
       />
       <div className="absolute inset-x-0 top-full z-10 mt-1 overflow-hidden rounded-md bg-surface shadow-lg">
         <p role="status" className={status ? "px-3 py-2 text-sm" : "sr-only"}>
@@ -118,7 +107,7 @@ export function SearchBox({
               // Keeps the focus on the input, so the list stays open.
               onMouseDown={(event) => event.preventDefault()}
               onMouseEnter={() => setActiveIndex(index)}
-              onClick={() => void select(suggestion)}
+              onClick={() => select(suggestion)}
               className="cursor-pointer px-3 py-2 aria-selected:bg-header"
             >
               {suggestion.name}{" "}

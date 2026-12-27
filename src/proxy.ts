@@ -3,33 +3,27 @@ import { type NextRequest, NextResponse } from "next/server";
 function buildContentSecurityPolicy(nonce: string): string {
   const isDevelopment = process.env.NODE_ENV === "development";
 
-  // Google domains follow the Maps JavaScript API guidance for a strict policy.
   const directives = {
     "default-src": ["'self'"],
     "script-src": [
       "'self'",
       `'nonce-${nonce}'`,
-      // Lets our own scripts load the Google Maps script.
+      // Lets our own scripts load the rest of the application.
       "'strict-dynamic'",
-      "blob:",
       // React only needs eval for its development error overlay.
       ...(isDevelopment ? ["'unsafe-eval'"] : []),
     ],
-    // Google Maps and the rating stars rely on inline styles.
-    "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-    "font-src": ["'self'", "https://fonts.gstatic.com"],
+    // The rating stars and the map rely on inline styles.
+    "style-src": ["'self'", "'unsafe-inline'"],
+    "font-src": ["'self'"],
     // Place photos come from hosts chosen by the provider.
     "img-src": ["'self'", "data:", "blob:", "https:"],
     "connect-src": [
       "'self'",
-      "data:",
-      "blob:",
-      "https://*.googleapis.com",
-      "https://*.google.com",
-      "https://*.gstatic.com",
+      "https://tiles.openfreemap.org",
+      "https://geocoding-api.open-meteo.com",
     ],
-    "frame-src": ["https://*.google.com"],
-    "worker-src": ["blob:"],
+    "worker-src": ["'self'"],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
     "form-action": ["'self'"],

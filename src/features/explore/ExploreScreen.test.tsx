@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 
 import { network } from "../../../tests/network";
 import { samplePlace } from "../../../tests/sample-place";
@@ -30,6 +30,13 @@ const cardTitles = () =>
     .map((item) => within(item).getByRole("heading").textContent);
 
 describe("ExploreScreen", () => {
+  // The list must work even when the map does not.
+  beforeEach(() =>
+    network.use(
+      http.get("https://tiles.openfreemap.org/*", () => HttpResponse.error()),
+    ),
+  );
+
   it("starts with restaurants and switches category", async () => {
     servePlaces();
     render(<ExploreScreen />);

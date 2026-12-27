@@ -11,14 +11,14 @@ export default function TermsPage() {
   return (
     <>
       <h1>Termos de uso</h1>
-      <p>Atualizado em 26 de dezembro de 2026.</p>
+      <p>Atualizado em 27 de dezembro de 2026.</p>
 
       <h2>Sobre o app</h2>
       <p>
         O Travel Advisor é um projeto de portfólio, gratuito e independente. Ele
-        não pertence ao Tripadvisor, ao Google nem à OpenWeather, e não é
-        patrocinado ou aprovado por essas empresas. As marcas citadas são de
-        seus donos.
+        não pertence ao Tripadvisor, à OpenWeather nem aos serviços de mapa, e
+        não é patrocinado ou aprovado por essas empresas. As marcas citadas são
+        de seus donos.
       </p>
 
       <h2>Informações exibidas</h2>
@@ -31,17 +31,21 @@ export default function TermsPage() {
 
       <h2>Serviços de terceiros</h2>
       <p>
-        O mapa e a busca de cidades usam o Google Maps. Ao usar o app, você
-        também concorda com os{" "}
-        <ExternalLink href="https://maps.google.com/help/terms_maps/">
-          Termos adicionais do Google Maps
-        </ExternalLink>{" "}
-        e com os{" "}
-        <ExternalLink href="https://policies.google.com/terms">
-          Termos de Serviço do Google
+        O mapa é do{" "}
+        <ExternalLink href="https://openfreemap.org/">OpenFreeMap</ExternalLink>
+        , com dados do{" "}
+        <ExternalLink href="https://www.openstreetmap.org/copyright">
+          OpenStreetMap
         </ExternalLink>
-        , que fazem parte destes termos. Os links dos lugares levam a sites que
-        não controlamos.
+        . A busca de cidades é do{" "}
+        <ExternalLink href="https://open-meteo.com/">Open-Meteo</ExternalLink>,
+        com dados do{" "}
+        <ExternalLink href="https://www.geonames.org/">GeoNames</ExternalLink>,
+        sob a licença{" "}
+        <ExternalLink href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">
+          CC BY 4.0
+        </ExternalLink>
+        . Os links dos lugares levam a sites que não controlamos.
       </p>
 
       <h2>Uso permitido</h2>

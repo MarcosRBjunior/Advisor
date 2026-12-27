@@ -10,19 +10,13 @@ function suggestion(name: string): DestinationSuggestion {
     id: name,
     name,
     region: "Brasil",
-    resolve: async () => ({ id: name, name, coordinates: { lat: 1, lng: 2 } }),
+    coordinates: { lat: 1, lng: 2 },
   };
 }
 
-function setup(suggest: SuggestDestinations, isAvailable = true) {
+function setup(suggest: SuggestDestinations) {
   const onSelect = vi.fn();
-  render(
-    <SearchBox
-      isAvailable={isAvailable}
-      onSelect={onSelect}
-      suggest={suggest}
-    />,
-  );
+  render(<SearchBox onSelect={onSelect} suggest={suggest} />);
   return { onSelect, input: screen.getByRole("combobox") };
 }
 
@@ -112,28 +106,5 @@ describe("SearchBox", () => {
     expect(
       await screen.findByText("Não foi possível buscar destinos."),
     ).toBeInTheDocument();
-  });
-
-  it("explains when the chosen destination cannot be loaded", async () => {
-    const { input, onSelect } = setup(async () => [
-      {
-        ...suggestion("Belém"),
-        resolve: () => Promise.reject(new Error("denied")),
-      },
-    ]);
-    await userEvent.type(input, "Belém");
-    await screen.findByRole("option");
-    await userEvent.keyboard("{Enter}");
-
-    expect(
-      await screen.findByText("Não foi possível buscar destinos."),
-    ).toBeInTheDocument();
-    expect(onSelect).not.toHaveBeenCalled();
-  });
-
-  it("is disabled while the map service is unavailable", () => {
-    const { input } = setup(async () => cities, false);
-
-    expect(input).toBeDisabled();
   });
 });

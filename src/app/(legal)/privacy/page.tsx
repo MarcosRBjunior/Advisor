@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <>
       <h1>Privacidade</h1>
-      <p>Atualizado em 26 de dezembro de 2026.</p>
+      <p>Atualizado em 27 de dezembro de 2026.</p>
       <p>
         O Travel Advisor é um projeto de portfólio. Ele não tem cadastro, não
         exibe anúncios e não grava cookies próprios nem outros dados no seu
@@ -34,13 +34,20 @@ export default function PrivacyPage() {
       <h2>O que é enviado a outros serviços</h2>
       <ul>
         <li>
-          <strong>Google Maps:</strong> recebe a área do mapa, o texto digitado
-          na busca de cidades e dados técnicos do seu navegador, como o endereço
-          IP. O uso desses dados segue a{" "}
-          <ExternalLink href="https://policies.google.com/privacy">
-            Política de Privacidade do Google
+          <strong>OpenFreeMap:</strong> desenha o mapa. Recebe a área visível e
+          dados técnicos do seu navegador, como o endereço IP. Veja a{" "}
+          <ExternalLink href="https://openfreemap.org/privacy/">
+            política de privacidade do OpenFreeMap
           </ExternalLink>
-          , que faz parte desta política.
+          .
+        </li>
+        <li>
+          <strong>Open-Meteo:</strong> recebe o texto digitado na busca de
+          cidades e os mesmos dados técnicos. Veja os{" "}
+          <ExternalLink href="https://open-meteo.com/en/terms">
+            termos e a privacidade do Open-Meteo
+          </ExternalLink>
+          .
         </li>
         <li>
           <strong>Serviço de lugares, pela RapidAPI:</strong> recebe a área do

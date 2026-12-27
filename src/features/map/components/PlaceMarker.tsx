@@ -1,4 +1,4 @@
-import { OVERLAY_MOUSE_TARGET, OverlayViewF } from "@react-google-maps/api";
+import { Marker } from "react-map-gl/maplibre";
 
 import { FallbackImage } from "@/components/ui/FallbackImage";
 import { Rating } from "@/components/ui/Rating";
@@ -13,12 +13,6 @@ interface PlaceMarkerProps {
   onSelect: (placeId: string) => void;
 }
 
-/** Centres the card above its coordinates. */
-const placeAbovePoint = (width: number, height: number) => ({
-  x: -width / 2,
-  y: -height,
-});
-
 export function PlaceMarker({
   place,
   position,
@@ -26,11 +20,11 @@ export function PlaceMarker({
   onSelect,
 }: PlaceMarkerProps) {
   return (
-    <OverlayViewF
-      mapPaneName={OVERLAY_MOUSE_TARGET}
-      position={position}
-      getPixelPositionOffset={placeAbovePoint}
-      zIndex={isSelected ? 1 : 0}
+    <Marker
+      latitude={position.lat}
+      longitude={position.lng}
+      anchor="bottom"
+      style={{ zIndex: isSelected ? 1 : 0 }}
     >
       <button
         type="button"
@@ -47,6 +41,6 @@ export function PlaceMarker({
         />
         <Rating value={place.rating} />
       </button>
-    </OverlayViewF>
+    </Marker>
   );
 }

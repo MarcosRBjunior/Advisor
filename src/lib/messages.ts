@@ -22,7 +22,6 @@ export const messages = {
   destination: {
     label: "Buscar destino",
     placeholder: "Digite uma cidade",
-    unavailable: "Busca indisponível",
     loading: "Buscando destinos…",
     empty: "Nenhum destino encontrado.",
     failed: "Não foi possível buscar destinos.",
@@ -80,6 +79,13 @@ export const messages = {
     reload: "Recarregar página",
     searchArea: "Buscar nesta área",
     zoomIn: "Aproxime o mapa para ver os lugares.",
+    /** Texts of the map library, by its own keys. */
+    controls: {
+      "Map.Title": "Mapa interativo",
+      "NavigationControl.ZoomIn": "Aproximar",
+      "NavigationControl.ZoomOut": "Afastar",
+      "AttributionControl.ToggleAttribution": "Mostrar ou ocultar os créditos",
+    },
   },
   error: {
     INVALID_PARAMS: UNEXPECTED,

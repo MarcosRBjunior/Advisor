@@ -6,13 +6,9 @@ export interface Destination {
   coordinates: Coordinates;
 }
 
-export interface DestinationSuggestion {
-  id: string;
-  name: string;
+export interface DestinationSuggestion extends Destination {
   /** State and country, which tell cities with the same name apart. */
   region: string;
-  /** Loads the coordinates. Billed by the provider, so call it on selection. */
-  resolve: () => Promise<Destination>;
 }
 
 export type SuggestDestinations = (
