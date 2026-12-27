@@ -93,9 +93,9 @@ Todas as funcionalidades são públicas: a permissão é "Visitante" em todas (s
 
 - **Objetivo:** levar o mapa ao destino digitado.
 - **Entrada:** texto no campo do header.
-- **Processamento:** aguarda uma pausa na digitação, pede sugestões ao Google Places e, na seleção, obtém as coordenadas. Sugere só cidades **[INFERÊNCIA]**, porque o clima é por cidade (R-13).
+- **Processamento:** aguarda uma pausa na digitação, pede sugestões ao Open-Meteo, que já trazem as coordenadas. Sugere só cidades **[INFERÊNCIA]**, porque o clima é por cidade (R-13).
 - **Saída:** lista de sugestões; mapa reposicionado; destino gravado como "cidade buscada".
-- **Regras:** RN-01, RN-02, RN-03.
+- **Regras:** RN-01, RN-02.
 - **Validações:** texto sem espaços nas pontas; mínimo de 3 caracteres **[PROPOSTA]**.
 - **Alternativos:** navegar com setas, confirmar com Enter, fechar com Esc.
 - **Exceções:** nenhuma sugestão → "Nenhum destino encontrado"; falha → mensagem no próprio campo, com o mapa ainda utilizável.
@@ -122,11 +122,11 @@ Todas as funcionalidades são públicas: a permissão é "Visitante" em todas (s
 
 - **Objetivo:** explorar outras áreas.
 - **Entrada:** arrastar, zoom, botões +/−.
-- **Processamento:** ao parar o movimento (`onIdle`), lê os limites visíveis.
+- **Processamento:** ao parar o movimento (`onMoveEnd`), lê os limites visíveis.
 - **Saída:** nova área de busca.
 - **Regras:** RN-07, RN-08, RN-09.
 - **Validações:** limites válidos; zoom mínimo para consultar.
-- **Exceções:** falha ao carregar o Google Maps → aviso com "Tentar novamente" no painel do mapa.
+- **Exceções:** falha ao carregar o mapa → aviso com "Recarregar página" no painel; a lista e a busca de cidades continuam.
 - **Aceite:** a primeira área é consultada sozinha, assim como a de um destino escolhido. Depois, mover o mapa só mostra o botão "Buscar nesta área", porque cada consulta gasta 2 das 500 requisições mensais.
 
 ### RF-04 Ver lugares no mapa (R-10)
@@ -209,7 +209,7 @@ Todas as funcionalidades são públicas: a permissão é "Visitante" em todas (s
 | RNF-01 | Next.js, React, TypeScript e Tailwind | [PDF] R-16 | Sem outra biblioteca de estilos |
 | RNF-02 | Componentes atômicos, sem duplicação | [PDF] R-25 | Um único `Rating`, um único `Select` |
 | RNF-03 | `useEffect` só em hooks | [PDF] R-26 | Regra de lint em `src/components` |
-| RNF-04 | Mapa com `@react-google-maps/api` | [PDF] R-17 | Isolado em `features/map` |
+| RNF-04 | Mapa com `react-map-gl` e MapLibre, no lugar de `@react-google-maps/api` (D-13) | [PDF] R-17, alterado | Isolado em `features/map` |
 | RNF-05 | Chaves privadas só no servidor | [PROPOSTA] | Ausentes do pacote do navegador |
 | RNF-06 | Consumo de cota controlado | [PROPOSTA] | Pausa na digitação, consulta só com o mapa parado, limite por IP |
 | RNF-07 | Acessibilidade WCAG 2.2 AA | [PROPOSTA] | Teclado completo; axe sem violações críticas |
@@ -224,7 +224,7 @@ Todas as funcionalidades são públicas: a permissão é "Visitante" em todas (s
 | --- | --- | --- |
 | RN-01 | A digitação interage com a API de sugestões | [PDF] R-22 |
 | RN-02 | A consulta parte da mudança de valor, com pausa de 300 ms; `onKeyDown` trata setas, Enter e Esc (D-01) | [PROPOSTA] |
-| RN-03 | A digitação e a seleção compartilham um token de sessão do Google | [PROPOSTA] |
+| RN-03 | Retirada em D-13: tratava da cobrança por sessão do Google | — |
 | RN-04 | A geolocalização é pedida uma única vez | [PDF] R-27 |
 | RN-05 | A coordenada do usuário não é salva nem registrada em log | [PROPOSTA] |
 | RN-06 | Ação do usuário tem prioridade sobre geolocalização tardia | [PROPOSTA] |
@@ -294,21 +294,19 @@ flowchart TD
 sequenceDiagram
   actor V as Visitante
   participant H as SearchBox
-  participant P as Google Places
+  participant P as Open-Meteo
   participant M as Mapa
   participant S as Servidor Next.js
   participant T as Provedor de lugares
   participant O as OpenWeather
   V->>H: digita "Belo Hor"
   H->>H: aguarda 300 ms
-  H->>P: sugestões + token de sessão
-  P-->>H: lista
+  H->>P: sugestões
+  P-->>H: cidades com coordenadas
   V->>H: seleciona
-  H->>P: localização
-  P-->>H: coordenadas
   H->>M: centraliza com zoom que permite busca
   par Lugares
-    M->>S: GET /api/places (onIdle)
+    M->>S: GET /api/places (onMoveEnd)
     S->>T: consulta com chave privada
     T-->>S: resposta
     S-->>M: lugares normalizados
@@ -326,9 +324,9 @@ sequenceDiagram
 | --- | --- | --- | --- |
 | 1. Quem inicia | Visitante, ao digitar | Visitante, ao mover o mapa | App, ao carregar |
 | 2. O que acontece | Sugestões, seleção, mapa se move | Mapa para e a área é lida | Navegador pede permissão |
-| 3. Dados | Texto, token | Quatro limites, categoria | Permissão |
+| 3. Dados | Texto | Quatro limites, categoria | Permissão |
 | 4. Validações | Mínimo de 3 caracteres | Limites, zoom, área diferente | Suporte, timeout |
-| 5. Serviço | Google Places | `/api/places` e provedor | API do navegador |
+| 5. Serviço | Open-Meteo | `/api/places` e provedor | API do navegador |
 | 6. Sucesso | Mapa, lista e clima mudam | Lista e marcadores mudam | Mapa no usuário |
 | 7. Erro | Mensagem no campo | Mensagem na lista com nova tentativa | Posição alternativa |
 
@@ -363,7 +361,8 @@ flowchart LR
   end
   HK --> AP
   HK --> AW
-  UI --> GM[Google Maps e Places]
+  UI --> MP[OpenFreeMap]
+  UI --> OM[Open-Meteo, cidades]
   PP --> RA[travel-advisor na RapidAPI]
   PP -.-> FX[Dados de exemplo]
   WP --> OW[OpenWeather]
@@ -518,7 +517,7 @@ Objetivo: clima atual de um ponto. Requisito: R-13. Parâmetros obrigatórios: `
 
 O servidor não repete chamadas pagas automaticamente. Chave recusada pelo provedor vira 502 para o cliente e log de erro para o operador.
 
-**Autocomplete:** usa o Google diretamente no navegador, com a chave pública restrita, portanto não tem rota própria.
+**Autocomplete:** o navegador chama o Open-Meteo diretamente. Não há chave a proteger, e o limite de uso vale por visitante, portanto não tem rota própria.
 
 # 13. Frontend
 
@@ -527,13 +526,13 @@ O servidor não repete chamadas pagas automaticamente. Chave recusada pelo prove
 | Rota | Conteúdo | Marca |
 | --- | --- | --- |
 | `/` | Exploração | [PDF] |
-| `/privacy`, `/terms` | Privacidade e termos, exigidos pelo Google para quem usa a Places API | [EXTERNO] |
+| `/privacy`, `/terms` | Privacidade, termos e créditos dos dados do mapa e das cidades | [PROPOSTA] |
 | `not-found`, `error` | Páginas padrão de erro | [PROPOSTA] |
 
 ### Tela Exploração (`/`)
 
 - **Objetivo:** encontrar lugares em uma região. **Acesso:** Visitante.
-- **Dependências:** `/api/places`, `/api/weather`, Google Maps e Places.
+- **Dependências:** `/api/places`, `/api/weather`, OpenFreeMap e Open-Meteo.
 - **Navegação:** links externos, privacidade e termos.
 
 ```mermaid
@@ -579,10 +578,10 @@ A posição de `WeatherBadge` depende de D-04.
 | O PDF diz | Problema | Adotado |
 | --- | --- | --- |
 | Carregar uma vez, "sem dependency array" | Sem o array, o efeito roda a cada renderização | Array vazio `[]`, que cumpre a intenção de "uma vez" |
-| Prop `onChange` ao mover o mapa | Não existe em `@react-google-maps/api` 2.20.8 **[EXTERNO]** | `onIdle`, chamado quando o mapa para |
+| Prop `onChange` ao mover o mapa | Não existe em `@react-google-maps/api` 2.20.8 **[EXTERNO]** | `onMoveEnd` de `react-map-gl`, chamado quando o mapa para |
 | `navigator.geologaction` | Erro de digitação | `navigator.geolocation` |
 
-Os marcadores usam `OverlayViewF`, da biblioteca pedida, porque permite o mini card do wireframe em React.
+Os marcadores usam `Marker`, de `react-map-gl`, porque permite o mini card do wireframe em React.
 
 # 14. Integrações
 
@@ -620,9 +619,10 @@ Fontes:
 [busca por área](https://docs.terra.tripadvisor.com/reference/locationsnearbyget) ·
 [cache](https://docs.terra.tripadvisor.com/docs/caching-policy) ·
 [links](https://docs.terra.tripadvisor.com/docs/linking-policy) ·
-[migração do autocomplete](https://developers.google.com/maps/documentation/javascript/legacy/places-migration-ac-widget) ·
-[dados de autocomplete](https://developers.google.com/maps/documentation/javascript/place-autocomplete-data) ·
-[políticas do Places](https://developers.google.com/maps/documentation/places/web-service/policies) ·
+[OpenFreeMap](https://openfreemap.org/) ·
+[busca de cidades do Open-Meteo](https://open-meteo.com/en/docs/geocoding-api) ·
+[termos do Open-Meteo](https://open-meteo.com/en/terms) ·
+[regras do Nominatim](https://operations.osmfoundation.org/policies/nominatim/) ·
 [clima atual](https://openweathermap.org/current) ·
 [preços da OpenWeather](https://openweathermap.org/price)
 
@@ -632,12 +632,11 @@ Todos os itens são **[PROPOSTA]**.
 
 | Tema | Medida |
 | --- | --- |
-| Chave do Google | É visível no navegador por natureza. Restringir por domínio e às duas APIs usadas; definir cota diária e alerta de gasto |
 | Chaves RapidAPI e OpenWeather | Só no servidor, em módulos com `server-only`; nunca com prefixo `NEXT_PUBLIC_` |
 | Uso abusivo | Limite por IP na hospedagem. Contador em memória não basta com várias instâncias |
 | Chamadas indevidas a outros endereços | Hosts dos provedores fixos no código; o cliente nunca envia URL |
 | Conteúdo externo | React escapa textos; URLs limitadas a http(s); sem HTML bruto |
-| Cabeçalhos | CSP com nonce por requisição, compatível com Google Maps (por isso as páginas são dinâmicas), `nosniff`, `Referrer-Policy`, e geolocalização só para a própria origem |
+| Cabeçalhos | CSP com nonce por requisição (por isso as páginas são dinâmicas), com conexões só para o próprio app, o mapa e a busca de cidades, `nosniff`, `Referrer-Policy`, e geolocalização só para a própria origem |
 | Privacidade | Coordenada do usuário não é gravada; logs sem parâmetros de localização. A área visível é enviada ao provedor, e a página de privacidade informa isso |
 | Dependências | Lockfile, atualização automática e auditoria no CI |
 
@@ -648,7 +647,7 @@ Todos os itens são **[PROPOSTA]**.
 | Unitário | Vitest | Normalizadores, filtro, validação, reducer |
 | Componentes e hooks | Vitest e Testing Library | Estados, teclado, cancelamento |
 | Integração e API | Vitest e MSW | Rotas com provedor simulado |
-| E2E | Playwright | UC-01 a UC-05, com provedor de exemplo e Google Maps simulado |
+| E2E | Playwright | UC-01 a UC-05, com provedor de exemplo, MapLibre real com estilo vazio e busca de cidades simulada |
 | Acessibilidade | axe no Playwright | Tela em cada estado |
 | Segurança | Vitest e script de CI | Chaves ausentes do pacote; URLs maliciosas |
 | Desempenho | Lighthouse, medido localmente | RNF-11 |
@@ -749,20 +748,20 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 | Tipo | Problema | Impacto | Prob. | Mitigação |
 | --- | --- | --- | --- | --- |
-| Técnico | `@react-google-maps/api` sem versão nova desde 12/2025 | Médio | Média | Isolar em `features/map`; alternativa `@vis.gl/react-google-maps` |
+| Integração | OpenFreeMap e Open-Meteo gratuitos não garantem disponibilidade | Médio | Média | Lista funciona sem o mapa; trocar o endereço do estilo ou da busca em um só arquivo |
 | Técnico | Muitos marcadores com foto deixam o mapa lento | Médio | Média | Limitar itens, memoizar, medir; agrupar se preciso |
 | Técnico | Ferramentas de lint ainda não aceitam TypeScript 7 | Baixo | Alta | Fixar TypeScript abaixo de 6.1, limite atual do `typescript-eslint` |
+| Negócio | O Open-Meteo gratuito só aceita uso não comercial | Médio, se houver anúncios ou venda | Baixa | Contratar o plano pago ou trocar o serviço antes disso |
 | Negócio | Nome e marca iguais ou próximos aos do Tripadvisor | Alto, se público | Média | Nome próprio e aviso de projeto independente (D-07) |
-| Negócio | Custo por uso no Google e nos provedores | Alto | Média | Cotas, alertas e limite por IP |
+| Negócio | Custo por uso nos provedores | Alto | Média | Cotas, alertas e limite por IP |
 | Segurança | Chave paga exposta | Alto | Baixa com a arquitetura | Servidor e teste no CI |
 | Segurança | Terceiros usam `/api/places` como proxy gratuito | Médio | Média | Limite por IP, área máxima |
 | Integração | travel-advisor muda, sai do ar ou não tem licença | Alto | Média | Porta, validação, dados de exemplo, T-02 antes de tudo |
-| Integração | Autocomplete exige API não citada no PDF | Médio | Alta | Habilitar Places API (New) na preparação |
 | Escalabilidade | Cota esgota com poucos usuários, sem cache permitido | Alto | Alta em plano grátis | Reduzir chamadas; mostrar 503 claro; modo de exemplo |
 
 # 21. DECISÕES NECESSÁRIAS
 
-**Decididas em 25/12/2026:** D-02, D-09 e D-12. As demais têm um padrão recomendado que pode ser adotado e trocado depois.
+**Decididas em 25/12/2026:** D-02, D-09 e D-12. **Em 27/12/2026:** D-13. As demais têm um padrão recomendado que pode ser adotado e trocado depois.
 
 ### D-01 Consultar a cada tecla ou após uma pausa?
 
@@ -814,9 +813,9 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 ### D-09 Quem cria e paga as contas?
 
-- **Importa porque** são necessárias chaves do Google, da RapidAPI e da OpenWeather, e o uso pode gerar cobrança.
-- **Opções:** (a) criar as contas agora, com teto de gasto; (b) começar com dados de exemplo e adiar as chaves de dados. O mapa ainda precisa da chave do Google.
-- **Decisão:** (b). A chave do Google é necessária na fase 3; a da RapidAPI, em T-02 e T-09.
+- **Importa porque** são necessárias chaves da RapidAPI e da OpenWeather, e o uso pode gerar cobrança.
+- **Opções:** (a) criar as contas agora, com teto de gasto; (b) começar com dados de exemplo e adiar as chaves de dados.
+- **Decisão:** (b). A chave da RapidAPI é necessária em T-02 e T-09. O Google deixou de ser usado (D-13).
 
 ### D-10 Haverá contas, favoritos ou roteiros?
 
@@ -826,7 +825,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 ### D-11 Onde publicar?
 
-- **Importa porque** define o limite por IP, os logs e os domínios autorizados na chave do Google.
+- **Importa porque** define o limite por IP e os logs.
 - **Opções:** (a) Vercel, com suporte direto a Next.js e limite por IP na plataforma; (b) servidor próprio, com mais operação; (c) só local.
 - **Recomendação:** (a).
 
@@ -834,6 +833,14 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 - **Importa porque** o repositório começou em `master`, enquanto `main` é o padrão atual do GitHub, e o CI depende do nome.
 - **Decisão:** `main`.
+
+### D-13 Google Maps ou mapa aberto?
+
+- **Importa porque** o PDF pede Google Maps (R-14), a biblioteca dele (R-17) e uma chave (R-20), mas a chave exige um cartão de crédito, que o responsável decidiu não cadastrar. Sem ela, o mapa abre só em modo de desenvolvimento e a busca de cidades não funciona.
+- **Opções:** (a) Google Maps, fiel ao PDF, com cartão; (b) OpenFreeMap, com dados do OpenStreetMap, e Open-Meteo para as cidades, sem chave nem cartão.
+- **Decisão:** (b). **É um desvio do PDF:** R-14, R-17 e R-20 não são cumpridos ao pé da letra. A navegação, os marcadores e a busca continuam iguais.
+- **Descartados:** Nominatim, que proíbe sugestões durante a digitação, e Photon, que não tem nomes em português.
+- **Limitação:** a busca segue o nome oficial em português. "Nova Iorque" encontra a cidade americana; "Nova York", não.
 
 # 22. Roadmap de implementação
 
@@ -875,7 +882,7 @@ O detalhamento está em [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 | R-15 | Conjunto | — | Tela `/` | UC-01 a 05 | T-26 |
 | R-16, R-18, R-21 | — | — | Base do projeto | RNF-01 | T-03 |
 | R-17 | RF-03, RF-04 | — | `features/map` | RNF-04 | T-13 |
-| R-20, R-29 | — | — | Ambiente | Chaves validadas | T-01, T-02 |
+| R-20, R-29 | — | — | Ambiente | Chaves validadas; R-20 dispensado (D-13) | T-01, T-02 |
 | R-24 | — | RN-10 | `PlacesPanel`, `MapPanel` | Duas colunas | T-12 |
 | R-25 | — | — | `components/ui` | RNF-02 | T-16 |
 | R-26 | — | — | `hooks/` | RNF-03 | T-04 |

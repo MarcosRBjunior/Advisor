@@ -10,11 +10,11 @@ Objetivo: eliminar as incertezas externas antes de escrever código.
 
 | Tarefa | O que fazer | Requisitos | Depende de |
 | --- | --- | --- | --- |
-| T-01 | Criar a chave do Google com Maps JavaScript API e Places API (New), restrição por domínio, cota diária e alerta de gasto. Criar as contas RapidAPI e OpenWeather | R-20, R-29 | D-09 |
+| T-01 | Criar as contas RapidAPI e OpenWeather. A chave do Google foi dispensada (D-13) | R-29 | D-09 |
 | T-02 | Testar o travel-advisor nas três categorias. Registrar endpoints, parâmetros, campos, hosts das imagens, limites, preço e termos. Montar exemplos sintéticos com o mesmo formato | R-12 | T-01, D-02 |
 
 **Pronto quando:** a fonte de dados está confirmada, ou D-02 foi reaberta com evidências.
-Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase 1 e as tarefas T-07, T-08, T-10 e T-11 não dependem de chaves. T-01 é necessária para T-13, e T-02 para T-09.
+Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase 1 e as tarefas T-07, T-08, T-10 e T-11 não dependem de chaves. T-02 é necessária para T-09.
 
 ## Fase 1: Fundação
 
@@ -47,13 +47,13 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 | Tarefa | O que fazer | Requisitos | Depende de |
 | --- | --- | --- | --- |
 | T-12 | Montar o header, as duas colunas e o reducer da exploração | R-02, R-24 | T-04 |
-| T-13 | Criar `MapPanel` com zoom, `onIdle`, zoom mínimo e estado de erro | R-11, R-14, R-17, R-19 | T-01, T-12 |
+| T-13 | Criar `MapPanel` com zoom, `onMoveEnd`, zoom mínimo e estado de erro | R-11, R-14, R-17, R-19 | T-12 |
 | T-14 | Criar `useGeolocation` e a posição alternativa | R-27 | T-13, D-05 |
 | T-15 | Criar `PlaceMarker` e a seleção compartilhada com a lista | R-10 | T-11, T-13, T-16 |
 
 **Pronto quando:** os casos 2, 3, 4 e 6 passam.
 
-**Situação:** T-13 a T-15 concluídas, com os casos cobertos. Falta T-01: o mapa foi conferido no modo de desenvolvimento do Google, ainda sem uma chave do projeto.
+**Situação:** T-13 a T-15 concluídas, com os casos cobertos. Em 27/12/2026 o Google Maps deu lugar ao OpenFreeMap e ao Open-Meteo (D-13), conferidos com os serviços reais.
 
 ## Fase 4: Lista e filtros
 
@@ -100,12 +100,12 @@ Por decisão (D-09), o desenvolvimento começa com o provedor de exemplo. A fase
 
 **Pronto quando:** os 15 casos críticos passam no CI.
 
-**Situação:** T-24 a T-27 concluídas. Medição local com o Lighthouse em 26/12/2026, com dados de exemplo e sem chave válida do Google:
+**Situação:** T-24 a T-27 concluídas. Medição local com o Lighthouse em 27/12/2026, com lugares de exemplo e o mapa real:
 
 | | Desempenho | Acessibilidade | LCP | CLS |
 | --- | --- | --- | --- | --- |
-| Desktop | 99 | 100 | 1,0 s | 0,001 |
-| Celular | 100 | 100 | 0,8 s | 0 |
+| Desktop | 92 | 100 | 0,3 s | 0,017 |
+| Celular | 92 | 100 | 0,9 s | 0 |
 
 Repetir em produção, com fotos reais. O INP só pode ser medido com visitantes reais.
 
@@ -113,9 +113,9 @@ Repetir em produção, com fotos reais. O INP só pode ser medido com visitantes
 
 | Tarefa | O que fazer | Requisitos | Depende de |
 | --- | --- | --- | --- |
-| T-28 | Publicar as páginas de privacidade e termos, a atribuição, incluindo o logo da OpenWeather, e o nome final | Políticas do Google | D-07 |
-| T-29 | Publicar com variáveis por ambiente, limite por IP, domínio na chave do Google e consulta de logs | RNF-06 | T-24 a T-28, D-11 |
+| T-28 | Publicar as páginas de privacidade e termos, a atribuição, incluindo o logo da OpenWeather, e o nome final | Licenças dos dados | D-07 |
+| T-29 | Publicar com variáveis por ambiente, limite por IP e consulta de logs | RNF-06 | T-24 a T-28, D-11 |
 
 **Situação:** as páginas de privacidade e termos de T-28 estão prontas. Faltam o nome final (D-07), o logo da OpenWeather e T-29.
 
-**Pronto quando:** a produção responde aos casos de uso com dados reais, as chaves estão restritas e um alerta de gasto está ativo.
+**Pronto quando:** a produção responde aos casos de uso com dados reais, e o limite por IP está ativo.

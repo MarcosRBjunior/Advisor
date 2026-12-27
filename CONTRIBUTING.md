@@ -31,7 +31,7 @@ Regras do projeto. O que pode ser verificado por ferramenta deve falhar no CI, e
 - Uma feature não importa arquivos internos de outra; `explore` faz a composição.
 - `useEffect` só em hooks. Todo efeito declara as dependências e limpa o que criou.
 - Valor que pode ser calculado não vira estado.
-- Só `features/map` importa `@react-google-maps/api`.
+- Só `features/map` importa `react-map-gl` e `maplibre-gl`.
 - Só `src/server` lê chaves privadas, com `import "server-only"`.
 - Estilos com Tailwind; cores e espaçamentos vêm do tema.
 - Todo bloco com dados trata carregamento, vazio, erro e sucesso.
@@ -95,7 +95,6 @@ fix(map): skip the search when the viewport is unchanged
 
 | Variável | Onde | Uso |
 | --- | --- | --- |
-| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Navegador | Mapa e autocomplete; restrita por domínio |
 | `PLACES_PROVIDER` | Servidor | `rapidapi` ou `fixture` |
 | `RAPIDAPI_KEY` | Servidor | Lugares |
 | `OPENWEATHER_API_KEY` | Servidor | Clima; opcional, sem ela usa dados de exemplo |
