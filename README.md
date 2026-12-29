@@ -6,7 +6,7 @@ Guia de viagens em mapa: busque um destino e veja restaurantes, atrações e hot
 
 ## Como rodar
 
-Requer Node.js 22 ou superior.
+Requer Node.js 22.
 
 ```bash
 npm ci
@@ -34,6 +34,7 @@ Antes do primeiro E2E: `npx playwright install --only-shell chromium`. O `build:
 
 - [Especificação técnica](docs/SPECIFICATION.md): requisitos, arquitetura, API, telas, riscos e decisões pendentes
 - [Plano de implementação](docs/IMPLEMENTATION_PLAN.md): fases, tarefas e dependências
+- [Publicação](docs/DEPLOYMENT.md): Vercel, limite de buscas e dados reais
 - [Padrões de desenvolvimento](CONTRIBUTING.md): código, testes, Git e segurança
 
 ## Stack

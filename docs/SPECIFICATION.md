@@ -633,7 +633,7 @@ Todos os itens são **[PROPOSTA]**.
 | Tema | Medida |
 | --- | --- |
 | Chaves RapidAPI e OpenWeather | Só no servidor, em módulos com `server-only`; nunca com prefixo `NEXT_PUBLIC_` |
-| Uso abusivo | Limite por IP na hospedagem. Contador em memória não basta com várias instâncias |
+| Uso abusivo | Limite por IP na hospedagem, que contém rajadas mas não garante a cota mensal. Contador em memória não basta com várias instâncias |
 | Chamadas indevidas a outros endereços | Hosts dos provedores fixos no código; o cliente nunca envia URL |
 | Conteúdo externo | React escapa textos; URLs limitadas a http(s); sem HTML bruto |
 | Cabeçalhos | CSP com nonce por requisição (por isso as páginas são dinâmicas), com conexões só para o próprio app, o mapa e a busca de cidades, `nosniff`, `Referrer-Policy`, e geolocalização só para a própria origem |
@@ -761,7 +761,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 # 21. DECISÕES NECESSÁRIAS
 
-**Decididas em 25/12/2026:** D-02, D-09 e D-12. **Em 27/12/2026:** D-13. As demais têm um padrão recomendado que pode ser adotado e trocado depois.
+**Decididas em 25/12/2026:** D-02, D-09 e D-12. **Em 27/12/2026:** D-13. **Em 28/12/2026:** D-11. As demais têm um padrão recomendado que pode ser adotado e trocado depois.
 
 ### D-01 Consultar a cada tecla ou após uma pausa?
 
@@ -827,7 +827,7 @@ As tarefas `T-xx` estão detalhadas, com ordem e dependências, em [IMPLEMENTATI
 
 - **Importa porque** define o limite por IP e os logs.
 - **Opções:** (a) Vercel, com suporte direto a Next.js e limite por IP na plataforma; (b) servidor próprio, com mais operação; (c) só local.
-- **Recomendação:** (a).
+- **Decisão, em 28/12/2026:** (a), no plano gratuito, com 15 buscas a cada 10 minutos por IP. Passos em [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ### D-12 Branch principal: `main` ou `master`?
 

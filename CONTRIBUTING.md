@@ -114,7 +114,7 @@ fix(map): skip the search when the viewport is unchanged
 
 1. Todo pull request executa instalação pelo lockfile, formatação, lint, tipos, testes, build, verificação de chaves no pacote e E2E.
 2. Falha em qualquer etapa bloqueia o merge.
-3. O merge na principal publica em produção, depois que a hospedagem for definida (D-11).
+3. O merge na principal publica em produção, depois que o projeto for criado na Vercel ([passos](docs/DEPLOYMENT.md)).
 4. Problema em produção: volte para a versão anterior primeiro, investigue depois.
 
 ## Pronto significa
