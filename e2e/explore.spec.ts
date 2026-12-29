@@ -71,10 +71,13 @@ test("UC-03: explores by moving the map", async ({ page, searches }) => {
   await expect(searchArea).toBeHidden();
 
   const zoomOut = page.getByRole("button", { name: "Afastar" });
-  for (let step = 0; step < 4; step += 1) await zoomOut.click();
-  await expect(
-    page.getByText("Aproxime o mapa para ver os lugares."),
-  ).toBeVisible();
+  // A click during the zoom animation cuts it short, so the count varies.
+  await expect(async () => {
+    await zoomOut.click();
+    await expect(
+      page.getByText("Aproxime o mapa para ver os lugares."),
+    ).toBeVisible({ timeout: 500 });
+  }).toPass();
   expect(searches).toHaveLength(2);
 });
 
